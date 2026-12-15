@@ -1,0 +1,15 @@
+# Runtime dependencies for repository pipelines and builders.
+numpy>=1.24
+pandas>=2.0
+pyarrow>=12
+requests>=2.28
+pycountry>=22
+openpyxl>=3.1
+lxml>=4.9
+pyshp>=2.3
+
+# Runtime reader for legacy .xls inputs (e.g. GEDA workbooks), optional if only .xlsx/CSV are used.
+xlrd>=2.0
+
+# Test-only tools; installed with this single file so a clean clone can run the test suite.
+pytest>=7

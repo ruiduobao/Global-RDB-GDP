@@ -1,0 +1,21 @@
+# Source code, documentation and text metadata use LF line endings.
+* text=auto eol=lf
+*.py text eol=lf
+*.md text eol=lf
+*.txt text eol=lf
+*.csv text eol=lf
+*.json text eol=lf
+*.gitignore text eol=lf
+*.gitattributes text eol=lf
+
+# Binary data/document formats are never line-ending converted.
+*.parquet binary
+*.xlsx binary
+*.xls binary
+*.zip binary
+*.rar binary
+*.7z binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.pdf binary

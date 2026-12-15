@@ -1,0 +1,10 @@
+﻿source_dir,match_field,match_pattern,license_status,note
+11_asia,file_name,geda,restricted_local_only,Restricted source: redistribution prohibited; local working copy only. Exclude from non-restricted rebuilds with --exclude-restricted.
+11_asia,source,geda,restricted_local_only,Restricted source value; local working copy only.
+10_latam,file_name,cepal,restricted_local_only,Restricted source: CEPALSTAT redistribution/derivative use requires authorization; local working copy only.
+10_latam,source,cepal,restricted_local_only,Restricted source value: CEPALSTAT; local working copy only.
+10_latam,source_dir,10_latam,restricted_local_only,License restricted; redistribution/derivative use requires authorization; local working copy only.
+06_github,source_dir,06_github,restricted_local_only,Restricted/unclear license; internal research use only.
+07_china,source_dir,07_china,restricted_local_only,Restricted internal-use source; do not redistribute.
+11_asia,file_name,kidb,review_required,License terms require review before external release.
+11_asia,source,kidb,review_required,License terms require review before external release.

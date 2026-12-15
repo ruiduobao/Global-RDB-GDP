@@ -1,0 +1,12 @@
+﻿source_dir,priority_rank,priority_label,rationale
+01_national,10,national_group_directory_indicative,"Directory-level tie-break only (indicative, not a certification of each row). Within the group inspect source/status_class/value_kind per row."
+07_china,15,china_group_directory_indicative,Directory-level tie-break only (indicative). Do NOT mark all 07 rows official or estimates as official; rely on row-level source/status_class and source-specific documentation.
+10_latam,18,latam_group_directory_indicative,Directory-level tie-break only (indicative) for possible 10_latam group entry; inspect row-level source/status_class and support per row.
+11_asia,19,asia_group_directory_indicative,Directory-level tie-break only (indicative) for possible 11_asia group entry; inspect row-level source/status_class and support per row.
+04_eurostat,20,eurostat_group_directory_indicative,Directory-level tie-break only (indicative); preserve Eurostat unit/version/status row fields.
+05_oecd,25,oecd_group_directory_indicative,Directory-level tie-break only (indicative); preserve OECD unit/version/status row fields.
+09_ardeco,26,ardeco_group_directory_indicative,Directory-level tie-break only (indicative) for ARDECO compilation group.
+02_dose,30,dose_group_directory_indicative,Directory-level tie-break only (indicative). Do NOT treat every 02 row (e.g. same-group GSM model outputs) as DOSE or official; inspect row-level source/status_class and docs.
+03_kummu,40,kummu_group_directory_indicative,Directory-level tie-break only (indicative) for Kummu compilation/model group; row status/value_kind governs usability.
+06_github,50,github_group_directory_indicative,Directory-level tie-break only (indicative) for third-party GitHub compilation; comparison-oriented.
+99_other,1000,unregistered_source_directory,Any newly discovered NN_* directory gets deterministic low priority pending explicit review.

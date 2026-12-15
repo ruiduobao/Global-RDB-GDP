@@ -1,0 +1,10 @@
+﻿column,required,description
+entity_key,yes,Stable entity key used by gaps/coverage. Should be unique.
+iso3,yes,ISO3 code or blank for non-ISO/source-specific codes.
+wb_code,yes,World Bank source code if applicable.
+un_code,yes,UN numeric code if applicable.
+name_en,yes,English display name.
+in_wb217,yes,1/0 whether included in the World Bank 217-economy denominator.
+in_un_roster,yes,1/0 whether present in the UN roster extract.
+entity_origin,yes,Origin of the entity row (e.g. world_bank_217/un_roster_only/known_supplement).
+note,no,"Audit note (scope, non-ISO code, or historical support caveat)."
