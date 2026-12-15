@@ -1,0 +1,79 @@
+edge_id,from_source_id,to_source_id,relation,evidence,confidence,from_tables,to_tables
+E001,UNSD_AMA_UN2,UNSD_AMA_UN6,same_source_database_different_table,"Same UNSD AMA database, Table 2 (current USD) and Table 6 (constant 2020 USD); different price bases, not interchangeable.",high,T02,T02
+E002,WDI_NV.AGR.TOTL.CN,WDI_WBC,same_provider_world_bank_wdi_different_product,"Same WDI API family; country directory is an identifier reference, not a GDP/GVA series.",high,T01,
+E003,WDI_NV.AGR.TOTL.KD,WDI_WBC,same_provider_world_bank_wdi_different_product,"Same WDI API family; country directory is an identifier reference, not a GDP/GVA series.",high,T01,
+E004,WDI_NV.IND.MANF.CN,WDI_WBC,same_provider_world_bank_wdi_different_product,"Same WDI API family; country directory is an identifier reference, not a GDP/GVA series.",high,T01,
+E005,WDI_NV.IND.MANF.KD,WDI_WBC,same_provider_world_bank_wdi_different_product,"Same WDI API family; country directory is an identifier reference, not a GDP/GVA series.",high,T01,
+E006,WDI_NV.IND.TOTL.CN,WDI_WBC,same_provider_world_bank_wdi_different_product,"Same WDI API family; country directory is an identifier reference, not a GDP/GVA series.",high,T01,
+E007,WDI_NV.IND.TOTL.KD,WDI_WBC,same_provider_world_bank_wdi_different_product,"Same WDI API family; country directory is an identifier reference, not a GDP/GVA series.",high,T01,
+E008,WDI_NV.SRV.TOTL.CN,WDI_WBC,same_provider_world_bank_wdi_different_product,"Same WDI API family; country directory is an identifier reference, not a GDP/GVA series.",high,T01,
+E009,WDI_NV.SRV.TOTL.KD,WDI_WBC,same_provider_world_bank_wdi_different_product,"Same WDI API family; country directory is an identifier reference, not a GDP/GVA series.",high,T01,
+E010,WDI_NY.GDP.MKTP.CN,WDI_WBC,same_provider_world_bank_wdi_different_product,"Same WDI API family; country directory is an identifier reference, not a GDP/GVA series.",high,T01,
+E011,WDI_NY.GDP.MKTP.KD,WDI_WBC,same_provider_world_bank_wdi_different_product,"Same WDI API family; country directory is an identifier reference, not a GDP/GVA series.",high,T01,
+E012,WDI_NY.GDP.MKTP.PP.CD,WDI_WBC,same_provider_world_bank_wdi_different_product,"Same WDI API family; country directory is an identifier reference, not a GDP/GVA series.",high,T01,
+E013,WDI_NY.GDP.MKTP.PP.KD,WDI_WBC,same_provider_world_bank_wdi_different_product,"Same WDI API family; country directory is an identifier reference, not a GDP/GVA series.",high,T01,
+E014,WDI_NY.GDP.PCAP.CD,WDI_WBC,same_provider_world_bank_wdi_different_product,"Same WDI API family; country directory is an identifier reference, not a GDP/GVA series.",high,T01,
+E015,WDI_NY.GDP.PCAP.KD,WDI_WBC,same_provider_world_bank_wdi_different_product,"Same WDI API family; country directory is an identifier reference, not a GDP/GVA series.",high,T01,
+E016,WDI_NY.GDP.PCAP.PP.CD,WDI_WBC,same_provider_world_bank_wdi_different_product,"Same WDI API family; country directory is an identifier reference, not a GDP/GVA series.",high,T01,
+E017,WDI_NY.GDP.PCAP.PP.KD,WDI_WBC,same_provider_world_bank_wdi_different_product,"Same WDI API family; country directory is an identifier reference, not a GDP/GVA series.",high,T01,
+E018,WDI_NY.GDP.MKTP.CN,WDI_NY.GDP.MKTP.KD,same_measure_different_price_basis,Same WDI provider and related measure but different price/currency basis; do not add or treat as independent.,high,T01,T01
+E019,WDI_NY.GDP.MKTP.KD,WDI_NY.GDP.MKTP.PP.KD,same_measure_different_price_basis,Same WDI provider and related measure but different price/currency basis; do not add or treat as independent.,high,T01,T01
+E020,WDI_NV.AGR.TOTL.CN,WDI_NV.AGR.TOTL.KD,same_measure_different_price_basis,Same WDI provider and related measure but different price/currency basis; do not add or treat as independent.,high,T01,T01
+E021,WDI_NV.IND.TOTL.CN,WDI_NV.IND.TOTL.KD,same_measure_different_price_basis,Same WDI provider and related measure but different price/currency basis; do not add or treat as independent.,high,T01,T01
+E022,WDI_NV.SRV.TOTL.CN,WDI_NV.SRV.TOTL.KD,same_measure_different_price_basis,Same WDI provider and related measure but different price/currency basis; do not add or treat as independent.,high,T01,T01
+E023,WDI_NY.GDP.MKTP.CN,WDI_NY.GDP.PCAP.CD,same_provider_aggregate_vs_per_capita,Same WDI provider; total and per-capita are different measures.,high,T01,T01
+E024,WDI_NY.GDP.MKTP.PP.KD,WDI_NY.GDP.PCAP.PP.KD,same_provider_aggregate_vs_per_capita,Same WDI provider; total and per-capita are different measures.,high,T01,T01
+E025,WDI_NV.IND.TOTL.CN,WDI_NV.IND.MANF.CN,same_provider_total_vs_manufacturing_subsector,Same WDI provider; manufacturing is a subsector of industry and must not be added.,high,T01,T01
+E026,WDI_NV.IND.TOTL.KD,WDI_NV.IND.MANF.KD,same_provider_total_vs_manufacturing_subsector,Same WDI provider; manufacturing is a subsector of industry and must not be added.,high,T01,T01
+E027,EUROSTAT_nama_10_a10,EUROSTAT_nama_10_gdp,same_provider_eurostat_national_accounts_different_dataset,Same Eurostat provider; different national-accounts datasets; not independent observations.,high,T04,T04
+E028,EUROSTAT_nama_10r_3gdp,EUROSTAT_nama_10r_3gva,same_provider_eurostat_regional_accounts_different_measure,Same Eurostat regional-account family; GDP and GVA are different measures.,high,T07,T08
+E029,EUROSTAT_nama_10_gdp,EUROSTAT_nama_10r_3gdp,same_provider_national_vs_nuts3_regional_dataset,Same Eurostat provider; national and NUTS3 regional datasets have different geographic scope.,high,T04,T07
+E030,EUROSTAT_nama_10_a10,EUROSTAT_nama_10r_3gva,same_provider_national_vs_nuts3_regional_dataset,Same Eurostat provider; national and NUTS3 regional datasets have different geographic scope.,high,T04,T08
+E031,EUROSTAT_nama_10r_3gdp,EUROSTAT_nama_10r_3gva,same_provider_eurostat_regional_accounts_different_measure,Same Eurostat regional-account family; GDP and GVA are different measures.,high,T07,T08
+E032,EUROSTAT_NUTS_2021_2024_CORRESPONDENCE,EUROSTAT_nama_10r_3gdp,eurostat_reference_table_for_regional_dataset,Eurostat NUTS correspondence supports classification of the regional dataset; reference only.,high,,T07
+E033,EUROSTAT_NUTS_CORRESPONDENCE_2024,EUROSTAT_nama_10r_3gva,eurostat_reference_table_for_regional_dataset,Eurostat NUTS correspondence supports classification of the regional dataset; reference only.,high,,T08
+E034,DOSE_V2_18,DOSE_V2_10,same_dataset_latest_supersedes_earlier_version,Later version supersedes earlier version; versions must not be mixed.,high,T05,
+E035,DOSE_V2_18,DOSE_V2_11,same_dataset_latest_supersedes_earlier_version,Later version supersedes earlier version; versions must not be mixed.,high,T05,
+E036,DOSE_V2_18,DOSE_V2_14,same_dataset_latest_supersedes_earlier_version_not_archived,Later version supersedes earlier referenced version; earlier version not separately archived.,high,T05,
+E037,DOSE_V2_11,DOSE_V2_10,same_dataset_adjacent_versions,Adjacent DOSE versions; version records remain distinct and not mingled.,high,,
+E038,DOSE_V2_18,DOSE_PAPER_PMC10318086,paper_describes_dataset_but_document_license_separate,Paper describes DOSE but document licence is separate from data deposit.,high,T05,
+E039,GSM_GDP_V1_0,DOSE_V2_14,gsm_uses_dose_version_as_upstream_input,GSM-GDP description names DOSE V2.14 as input; this is not DOSE v2.18.,high,T05,
+E040,GSM_GDP_V1_0,GSM_GDP_CODE_AND_DOCS,same_zenodo_deposit_supplementary_files,Same GSM V1.0 Zenodo deposit; supplementary files are not amount tables.,high,T05,
+E041,GSM_GDP_V1_0,GSM_GID_SHAPEFILE,same_zenodo_deposit_geometry_reference,"Same GSM V1.0 Zenodo deposit; GID_shapfile.rar is geography/name reference, not GDP data.",high,T05,
+E042,KUMMU_2025_18429133,KUMMU_2025_16741980,same_dataset_latest_supersedes_earlier_version,Later version supersedes earlier version; versions must not be mixed.,high,T06,
+E043,KUMMU_2025_16741980,KUMMU_2024_13943886,same_dataset_version_chain,Kummu version chain; later version supersedes earlier; earlier versions only for reconciliation.,high,,
+E044,KUMMU_2024_13943886,KUMMU_2024_10976734,same_dataset_version_chain,Kummu version chain; later version supersedes earlier; earlier versions only for reconciliation.,high,,
+E045,KUMMU_2025_18429133,DOSE_V2_11,kummu_bundled_code_input_data_uses_dose_v2_11_copy,"Kummu bundled code-input data include DOSE V2.11; auxiliary input, not DOSE v2.18.",high,T06,
+E046,KUMMU_2025_18429133,WDI_NY.GDP.PCAP.PP.CD,kummu_code_input_uses_world_bank_gdp_pc_ppp_series,Kummu code input uses World Bank GDP per capita PPP series; same provider but not an independent clean-table source.,high,T06,T01
+E047,KUMMU_2025_18429133,IMF_WEO_PPPGDP,kummu_input_uses_weo_apr2025_file_same_imf_family_different_vintage,"Kummu input uses WEO April 2025 file; same IMF family, different vintage from WEO October 2026 clean table.",high,T06,T03
+E048,KUMMU_2025_18429133,OECD_REG_ECO_GDP_V2_4,kummu_input_uses_oecd_tl3_sep2023_file_same_oecd_family_different_release,"Kummu input uses OECD TL3 September 2023 file; same OECD family, different release from dataflow 2.4.",high,T06,T09
+E049,KUMMU_2025_18429133,EUROSTAT_nama_10r_3gva,kummu_input_uses_eurostat_nuts2_gdp_pps_same_eurostat_family,Kummu input uses Eurostat NUTS2 GDP PPS series; same Eurostat family as regional tables.,high,T06,T08
+E050,KUMMU_2025_18429133,KUMMU_GITHUB_CODE,github_code_repository_generates_or_documents_dataset,Kummu code repository documents/generates dataset; code licence is separate from data terms.,high,T06,
+E051,KUMMU_DRYAD_2018,KUMMU_2025_18429133,related_earlier_product_same_author_distinct_dataset,"Earlier Dryad 2018 product by same author group; distinct dataset, not in clean.",high,,T06
+E052,OECD_REG_ECO_GDP_V2_4,OECD_REG_ECO_GVA_V2_4,same_provider_oecd_regional_economy_same_release_different_measure,Same OECD Regional Economy release; GDP and GVA are different measures.,high,T09,T09
+E053,OECD_TL2024_CORRESPONDENCE,OECD_TL2024_GRID_PDF,same_oecd_tl2024_reference_release,Same OECD TL2024 reference release; correspondence and grid documentation.,high,,
+E054,OECD_TL2024_CORRESPONDENCE,OECD_REG_ECO_GDP_V2_4,oecd_reference_correspondence_for_regional_dataset,OECD TL2024 correspondence supports regional dataset classification; reference only.,high,,T09
+E055,OECD_TL2024_CORRESPONDENCE,OECD_REG_ECO_GVA_V2_4,oecd_reference_correspondence_for_regional_dataset,OECD TL2024 correspondence supports regional dataset classification; reference only.,high,,T09
+E056,ARDECO_DATABASE,EUROSTAT_nama_10r_3gdp,ardeco_compiles_eurostat_and_national_sources,ARDECO compiles Eurostat and national sources; not independent and shared upstream.,high,T12;T13,T07
+E057,ARDECO_DATABASE,EUROSTAT_nama_10r_3gva,ardeco_compiles_eurostat_and_national_sources,ARDECO compiles Eurostat and national sources; not independent and shared upstream.,high,T12;T13,T08
+E058,ARDECO_DATABASE,OECD_REG_ECO_GVA_V2_4,ardeco_may_overlap_oecd_regional_accounts_compilation,"ARDECO and OECD regional accounts may overlap through shared national-account inputs; medium confidence, not verified row-by-row.",medium,T12;T13,T09
+E059,ARDECO_METHODOLOGICAL_NOTE,ARDECO_DATABASE,note_documents_database_document_license_does_not_license_database,Methodological note documents ARDECO; note licence does not license the database.,high,,T12;T13
+E060,CN_INTERNAL_PANELS,WDI_WBC,china_internal_hmt_proxy_rows_mention_worldbank_maddison_partial_upstream,Internal HMT proxy rows mention World Bank/Maddison as partial upstream; internal source not public.,high,T11,
+E061,REF_UN_ROSTER_2024,REF_UNSD_M49,un_roster_uses_m49_reference_mapping,UN roster uses M49 reference mapping.,high,,
+E062,REF_UN_ROSTER_2024,WDI_WBC,release_denominator_union_of_un_roster_and_wb217_directory,Audit denominator combines UN 2024 roster and World Bank 217-economy directory; 223 baseline entities are not 223 sovereign states.,high,,
+E063,EUROSTAT_nama_10r_3gdp,OECD_REG_ECO_GDP_V2_4,possible_upstream_overlap_same_national_accounts_system_not_identical_datasets,Possible overlap through the same national-accounts system; datasets are not identical and overlap is not verified row-by-row.,medium,T07,T09
+E064,EUROSTAT_nama_10r_3gva,OECD_REG_ECO_GVA_V2_4,possible_upstream_overlap_same_national_accounts_system_not_identical_datasets,Possible overlap through the same national-accounts system; datasets are not identical and overlap is not verified row-by-row.,medium,T08,T09
+E065,ARDECO_DATABASE,EUROSTAT_nama_10_gdp,ardeco_compiles_eurostat_national_accounts_upstream,ARDECO compiles Eurostat national-accounts inputs; shared upstream documented in JRC138212.,high,T12;T13,T04
+E066,ARDECO_DATABASE,EUROSTAT_nama_10_a10,ardeco_compiles_eurostat_national_accounts_upstream,ARDECO compiles Eurostat national-accounts inputs; shared upstream documented in JRC138212.,high,T12;T13,T04
+E067,ASIA_GEDA_2005,ASIA_ADB_KIDB,related_region_overlap_different_provider_different_period,"GEDA and KIDB both cover Asian economies but differ in provider, period and design; low-confidence overlap, not same source.",low,T15,T16
+E068,CEPALSTAT_SUBNATIONAL_ACCOUNTS,WDI_WBC,potential_overlap_national_accounts_not_verified,CEPALSTAT data come from national statistical offices; potential overlap with national accounts/WDI not verified row-by-row.,low,T14,
+E069,LEVELS_LEVEL_CROSSWALK,DOSE_V2_18,crosswalk_uses_dose_level_reference,Level crosswalk uses DOSE v2.18 as reference; no GDP values.,high,,T05
+E070,LEVELS_LEVEL_CROSSWALK,KUMMU_2025_18429133,crosswalk_uses_kummu_level_reference,Level crosswalk uses Kummu adm1/adm2 tables as reference; no GDP values.,high,,T06
+E071,LEVELS_LEVEL_CROSSWALK,OECD_TL2024_CORRESPONDENCE,crosswalk_uses_oecd_tl2024_reference,Level crosswalk uses OECD TL2024 correspondence as reference.,high,,
+E072,LEVELS_LEVEL_CROSSWALK,EUROSTAT_NUTS_2021_2024_CORRESPONDENCE,crosswalk_uses_eurostat_nuts_reference,Level crosswalk uses Eurostat NUTS correspondence as reference.,high,,
+E073,PURR_IDN_PDRB_2000BOUNDS,BPS_PDRB_IDN,purr_compiles_bps_pdrb_into_2000_vintage_panel,PURR candidate metadata identifies BPS subnational PDRB as upstream and harmonises post-2000 splits to fixed 2000-vintage boundaries; PURR data guide quotes BPS Terms of Use clause 13.,high,,
+E074,PURR_IDN_PDRB_2000BOUNDS,DOSE_V2_18,possible_indonesia_province_overlap_different_granularity,PURR covers 361 Indonesian districts (level 2) under fixed 2000 boundaries; DOSE covers Indonesia at level 1 (33 provinces). Potential province-level overlap is not row-verified; do not sum across sources.,medium,,T05
+E075,PURR_IDN_PDRB_2000BOUNDS,ASIA_ADB_KIDB,possible_indonesia_province_overlap_different_granularity,PURR covers 361 Indonesian districts (level 2); KIDB covers Indonesia at level 1 (38 provinces). Potential province-level overlap is not row-verified; do not sum across sources.,medium,,T16
+E076,PURR_IDN_PDRB_2000BOUNDS,ASIA_GEDA_2005,possible_indonesia_province_overlap_different_reference_year,PURR covers Indonesian districts 1996–2025; GEDA covers Indonesian provinces for reference year 2005 (33 provinces). Potential overlap differs in year and level and is not row-verified.,medium,,T15
+E077,ASIA_ADB_KIDB_ADB_ONLY,ASIA_ADB_KIDB,reviewed_adb_only_subset_of_kidb_full_table,"ADB-only subset has 77 rows, all DATA_SOURCE=Asian Development Bank (AFG/MMR/TKM/PLW/TJK, 2000–2025); it is a separately reviewed extract of KIDB. The 52-provider full KIDB table remains on hold, and permission for this subset does not extend to other provider rows.",high,,T16
+E078,COL_DIVIPOLA_GDXC_W37W,DANE_VAM_MUNICIPIO,geographic_code_reference_for_municipal_gva,"DIVIPOLA gdxc-w37w is DANE’s municipal code/name reference used to validate the Colombian municipal GVA candidate; it is a geographic directory, not an amount source and not a licence for the DANE GVA table.",high,,

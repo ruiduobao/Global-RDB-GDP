@@ -228,8 +228,16 @@ def build_derived_broad(sector_df: pd.DataFrame, total_df: pd.DataFrame):
     return derived, cov_df, stats
 
 
+ALLOWED_UNITS = {"MIO_EUR", "MIO_EUR2020", "EUR", "EUR2020",
+                 "MIO_PPS_EU27_2020", "PPS_EU27_2020"}
+
+
 def parse_raw_csv(fpath: Path, variable: str, unit: str, ver: int, sec: str,
                   year_min: int = YEAR_MIN, year_max: int = YEAR_MAX) -> pd.DataFrame:
+    if variable not in MEASURE:
+        raise ValueError("unsupported ARDECO variable: %s" % variable)
+    if unit not in ALLOWED_UNITS:
+        raise ValueError("unsupported ARDECO unit: %s" % unit)
     df = pd.read_csv(fpath, dtype={"TERRITORY_ID": str}, keep_default_na=False,
                      na_values=[""], encoding="utf-8")
     val = pd.to_numeric(df["VALUE"], errors="coerce")
@@ -283,19 +291,59 @@ def parse_raw_csv(fpath: Path, variable: str, unit: str, ver: int, sec: str,
     return out
 
 
-def build_all(root: Path) -> dict:
+def load_manifest(manifest_path: Path, profile: str = "auto",
+                  clean_version: int = CLEAN_VERSION, purpose: str | None = "clean_primary") -> pd.DataFrame:
+    """Read a manifest CSV. Two accepted profiles (auto-detected when 'purpose' column exists):
+    - contract: at least file, variable, unit, nuts_version, sector (+ optional sha256);
+    - archive : archived fetch manifest (ok, purpose, nuts_version, sha256, ...); rows are
+      filtered to ok truthy, purpose == purpose (if given), nuts_version == clean_version.
+    """
+    man = pd.read_csv(manifest_path, dtype=str)
+    if profile == "auto":
+        profile = "archive" if "purpose" in man.columns else "contract"
+    if profile not in ("contract", "archive"):
+        raise ValueError("unknown manifest profile: %s" % profile)
+    required = ("file", "variable", "unit", "nuts_version", "sector")
+    for c in required:
+        if c not in man.columns:
+            raise ValueError("manifest missing column %s" % c)
+    if profile == "archive":
+        if "ok" in man.columns:
+            man = man[man["ok"].astype(str).str.strip().str.lower().isin(["true", "1", "yes"])]
+        if "purpose" in man.columns and purpose:
+            man = man[man["purpose"].astype(str).str.strip() == purpose]
+        if "nuts_version" in man.columns:
+            man = man[man["nuts_version"].astype(str).str.strip() == str(int(clean_version))]
+    else:
+        if "nuts_version" in man.columns:
+            man = man[man["nuts_version"].astype(str).str.strip() == str(int(clean_version))]
+    return man.copy()
+
+
+def resolve_raw_dir(root: Path, manifest_path: Path, raw_dir: Path | None) -> Path:
+    if raw_dir is not None:
+        return Path(raw_dir)
+    cand = Path(manifest_path).parent / "raw"
+    if cand.is_dir():
+        return cand
+    return Path(root) / "inputs" / "ardeco" / "raw"
+
+
+def build_all(root: Path, manifest_path: Path | None = None, raw_dir: Path | None = None,
+              profile: str = "auto", clean_version: int = CLEAN_VERSION,
+              purpose: str | None = "clean_primary", verify_sha256: bool = True) -> dict:
     root = Path(root)
     in_dir = root / "inputs" / "ardeco"
-    raw_dir = in_dir / "raw"
-    man = pd.read_csv(in_dir / "manifest.csv", dtype=str)
-    for c in ("file", "variable", "unit", "nuts_version", "sector"):
-        if c not in man.columns:
-            raise ValueError("manifest.csv missing column %s" % c)
+    if manifest_path is None:
+        manifest_path = in_dir / "manifest.csv"
+    manifest_path = Path(manifest_path)
+    raw_dir = resolve_raw_dir(root, manifest_path, raw_dir)
+    man = load_manifest(manifest_path, profile=profile, clean_version=clean_version, purpose=purpose)
     frames = {"total": [], "sector": [], "isolated": []}
     parse_log = []
     for _, m in man.iterrows():
         fpath = raw_dir / m["file"]
-        if "sha256" in man.columns and str(m.get("sha256", "")).strip():
+        if verify_sha256 and "sha256" in man.columns and str(m.get("sha256", "")).strip():
             if sha256_file(fpath) != str(m["sha256"]).strip():
                 raise RuntimeError("checksum mismatch: %s" % fpath)
         var, unit, ver, sec = m["variable"], m["unit"], int(m["nuts_version"]), m["sector"]
@@ -341,8 +389,9 @@ def build_all(root: Path) -> dict:
         ("auxiliary", "ardeco_gdp_gva_aggregates_extra_regio.parquet", df_aux),
     ]
     summary = {"built_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-               "source": SOURCE, "clean_version": CLEAN_VERSION, "year_min": YEAR_MIN,
-               "year_max": YEAR_MAX, "files": {}}
+               "source": SOURCE, "clean_version": clean_version, "year_min": YEAR_MIN,
+               "year_max": YEAR_MAX, "manifest_rows_selected": int(len(man)),
+               "manifest_profile": profile, "files": {}}
     for folder, fname, df in out_files:
         if len(df):
             for c in REQUIRED:
@@ -388,8 +437,22 @@ def build_all(root: Path) -> dict:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description="Portable ARDECO NUTS GDP/GVA cleaner")
     ap.add_argument("--root", default=str(Path.cwd()))
+    ap.add_argument("--manifest", default=None,
+                    help="manifest CSV (default <root>/inputs/ardeco/manifest.csv)")
+    ap.add_argument("--raw-dir", default=None,
+                    help="directory containing raw CSVs listed in the manifest")
+    ap.add_argument("--profile", choices=["auto", "contract", "archive"], default="auto")
+    ap.add_argument("--purpose", default="clean_primary",
+                    help="archive profile purpose filter (set empty to disable)")
+    ap.add_argument("--clean-version", type=int, default=CLEAN_VERSION)
+    ap.add_argument("--skip-sha256", action="store_true")
     args = ap.parse_args(argv)
-    build_all(Path(args.root).resolve())
+    build_all(Path(args.root).resolve(),
+              manifest_path=Path(args.manifest) if args.manifest else None,
+              raw_dir=Path(args.raw_dir) if args.raw_dir else None,
+              profile=args.profile, clean_version=args.clean_version,
+              purpose=(args.purpose if args.purpose else None),
+              verify_sha256=not args.skip_sha256)
     return 0
 
 

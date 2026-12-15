@@ -55,13 +55,62 @@ NOTE_CATEGORIES = ["preliminary", "estimate", "provisional", "special_geography"
 FLAG_COLUMNS = ["flag_%s" % c for c in NOTE_CATEGORIES]
 BASE_COLUMNS = ["source", "geo_id", "geo_name", "iso3", "level", "parent_id", "year",
                 "sector", "measure", "price", "unit", "value", "status"]
-EXTRA_COLUMNS = ["redistribution", "indicator_id", "native_level", "sector_code_raw",
+EXTRA_COLUMNS = ["indicator_id", "native_level", "sector_code_raw",
                  "sector_name", "sector_name_raw", "sector_bucket", "currency",
                  "currency_basis", "scale", "unit_raw", "price_method", "base_year",
-                 "classification_note", "quality_flag", "quality_note"]
-NOTE_COLUMNS = ["note_flags", "source_note_ids", "applied_note_ids", "source_note_text",
-                "status_note_ids", "status_note_text"] + FLAG_COLUMNS
-ALL_COLUMNS = BASE_COLUMNS + EXTRA_COLUMNS + NOTE_COLUMNS
+                 "classification_note"]
+NOTE_COLUMNS = (["quality_flag", "quality_note", "note_flags"] + FLAG_COLUMNS
+                + ["source_note_ids", "applied_note_ids", "source_note_text",
+                   "status_note_ids", "status_note_text"])
+ALL_COLUMNS = BASE_COLUMNS + ["redistribution"] + EXTRA_COLUMNS + NOTE_COLUMNS
+
+# Archive-layout adapter defaults: match the project's frozen CEPALSTAT audit.
+# These are parameter mappings only; no raw data or downstream URLs are bundled.
+DEFAULT_ARCHIVE_CONFIG = {
+    "country_tokens": {
+        "ARGENTINA": "ARG", "BOLIVIA": "BOL", "BRAZIL": "BRA", "BRASIL": "BRA",
+        "CHILE": "CHL", "COLOMBIA": "COL", "ECUADOR": "ECU", "GUATEMALA": "GTM",
+        "MEXICO": "MEX", "PANAMA": "PAN", "PERU": "PER", "URUGUAY": "URY",
+    },
+    "country_names": {
+        "ARG": "Argentina", "BOL": "Bolivia (Plurinational State of)", "BRA": "Brazil",
+        "CHL": "Chile", "COL": "Colombia", "ECU": "Ecuador", "GTM": "Guatemala",
+        "MEX": "Mexico", "PAN": "Panama", "PER": "Peru", "URY": "Uruguay",
+    },
+    "local_currency": {
+        "ARG": "ARS", "BOL": "BOB", "BRA": "BRL", "CHL": "CLP", "COL": "COP",
+        "ECU": "USD", "GTM": "GTQ", "MEX": "MXN", "PAN": "PAB", "PER": "PEN", "URY": "UYU",
+    },
+    "native_level": {
+        "ARG": "provincia", "BOL": "departamento", "BRA": "estado", "CHL": "región",
+        "COL": "departamento", "ECU": "provincia", "GTM": "departamento",
+        "MEX": "entidad federativa", "PAN": "provincia", "PER": "departamento", "URY": "departamento",
+    },
+    "native_level_special": [
+        [["ARG", "Ciudad Autónoma de Buenos Aires"], "ciudad autónoma"],
+        [["BRA", "Distrito Federal"], "distrito federal"],
+        [["COL", "Bogotá, Distrito Capital"], "distrito capital"],
+    ],
+    "indicator_country_override": {"5048": "PER"},
+    "base_year_overrides": {"5035": 2010, "4950": 2018, "4955": 2018},
+    "price_method_overrides": {"4998": "chained"},
+    "excluded_indicators": {
+        "4949": "Ecuador duplicate of retained local-currency 4948: values are key-by-key identical (USD is local currency).",
+        "4950": "Ecuador scale-conflict duplicate of retained 4951: 4950 is approximately 1/1000 of 4951 for 3,836 non-zero keys (14 zero keys equal) and has a unit/value conflict; 4951 is retained unchanged, subject to 2018 base-year verification and conflict freezing.",
+        "4952": "Ecuador duplicate of retained local-currency 4954: values are key-by-key identical (USD is local currency).",
+        "4953": "Ecuador duplicate of retained local-currency 4955: values are key-by-key identical (USD is local currency).",
+    },
+    "indicator_quality_overrides": {
+        "4951": {"flag": "ecuador_scale_verified",
+                 "note": "Original 4951/4955 series retained; 2018 base-year values and implied population were verified. Unverifiable/conflicting 2018 rows are frozen separately."},
+        "4955": {"flag": "ecuador_scale_verified",
+                 "note": "Original 4951/4955 series retained; 2018 base-year values and implied population were verified. Unverifiable/conflicting 2018 rows are frozen separately."},
+    },
+    "root_geo_id": 84443,
+    "conflict_pairs": [[4951, 4948], [4955, 4954]],
+    "conflict_year": 2018,
+    "license_status": "restricted_noncommercial_internal_use",
+}
 
 
 def utc_now() -> str:
@@ -231,7 +280,7 @@ def classify_sector(code: str, raw_name: str, iso3: str, is_pc: bool):
     elif code == "B1g":
         sector, measure, sector_name, bucket = "TOTAL", "GVA", "Gross value added", "TOTAL"
         if iso3 == "PER":
-            note = ("Peru source B1g ('Value added, gross') is retained as GVA per SNA code; its value "
+            note = ("Peru source B1g ('Value added, gross') is retained as GVA per SNA code. Its value "
                     "exceeds the sum of listed industries by a residual consistent with net taxes; "
                     "do not interpret it as market-price GDP.")
     elif code in ("D_21X31", "D21X31"):
@@ -304,7 +353,19 @@ def build_indicator_frame(cfg: dict, payload: dict, config: dict, root_geo_id=No
         act_codes[aid] = m.group(1)
     cfg["has_gdp_code"] = "B1GQ" in act_codes.values()
     native_level_map = config.get("native_level", {})
-    native_level_special = {tuple(k): v for k, v in config.get("native_level_special", {}).items()}
+    native_level_special = {}
+    raw_special = config.get("native_level_special", {})
+    if isinstance(raw_special, dict):
+        for key, val in raw_special.items():
+            if isinstance(key, (list, tuple)):
+                native_level_special[tuple(key)] = val
+            elif isinstance(key, str) and "|" in key:
+                native_level_special[tuple(key.split("|", 1))] = val
+    else:
+        for pair in raw_special or []:
+            if isinstance(pair, (list, tuple)) and len(pair) == 2:
+                native_level_special[tuple(pair[0])] = pair[1]
+    quality_overrides = {int(k): v for k, v in config.get("indicator_quality_overrides", {}).items()}
     rows, aux_rows = [], []
     for r in body["data"]:
         val = float(r["value"])
@@ -324,7 +385,7 @@ def build_indicator_frame(cfg: dict, payload: dict, config: dict, root_geo_id=No
         level = depth(gid)
         parent = gm.get("parent")
         if level == 0:
-            geo_name, parent_id, native = cfg["country_name"], "", "country"
+            geo_name, parent_id, native = cfg["country_name"], "", "país"
         else:
             geo_name = clean_text(gm["name"])
             parent_id = str(parent)
@@ -336,6 +397,7 @@ def build_indicator_frame(cfg: dict, payload: dict, config: dict, root_geo_id=No
                 class_note = (class_note + " " if class_note else "") + (
                     "Native administrative label not verified; level from CEPALSTAT parent chain.")
         note_fields = row_note_fields(r.get("notes_ids"), int(year), footnotes)
+        q_override = quality_overrides.get(int(cfg["indicator_id"]), {})
         out_row = {
             "source": SOURCE_KEY, "geo_id": str(gid), "geo_name": geo_name,
             "iso3": cfg["iso3"], "level": int(level), "parent_id": parent_id, "year": int(year),
@@ -348,7 +410,7 @@ def build_indicator_frame(cfg: dict, payload: dict, config: dict, root_geo_id=No
             "currency_basis": cfg["currency_basis"], "scale": cfg["scale"],
             "unit_raw": cfg["unit_raw"], "price_method": cfg["price_method"],
             "base_year": cfg["base_year"], "classification_note": class_note,
-            "quality_flag": "", "quality_note": "", **note_fields}
+            "quality_flag": q_override.get("flag", ""), "quality_note": q_override.get("note", ""), **note_fields}
         (aux_rows if is_aux else rows).append(out_row)
     footer_n = payload.get("footer", {}).get("records")
     if footer_n is not None and int(footer_n) != len(body["data"]):
@@ -371,15 +433,19 @@ def freeze_baseyear_conflicts(df: pd.DataFrame, conflict_pairs, year: int = 2018
             key = (str(row["geo_id"]), str(row["sector_code_raw"]))
             expected = comp_lookup.get(key)
             if expected is None:
-                reason = "no_counterpart_in_%d" % comp
-                note = "%d %s sector %s has no counterpart in %d; base-year equality unverified; frozen." % (
-                    year, keep, row["sector_code_raw"], comp)
+                reason = "no_%d_counterpart_in_%d" % (year, comp)
+                note = (
+                    "%d %d sector %s has no counterpart in %d; base-year equality could not be verified; frozen."
+                    % (year, keep, row["sector_code_raw"], comp)
+                )
             elif float(row["value"]) == expected:
                 continue
             else:
-                reason = "value_mismatch_vs_%d" % comp
-                note = "%d %d value differs from %d for same geography/sector; frozen as base-year conflict." % (
-                    year, keep, comp)
+                reason = "%d_value_mismatch_vs_%d" % (year, comp)
+                note = (
+                    "%d %d value differs from %d for the same geography and sector; frozen as a base-year conflict."
+                    % (year, keep, comp)
+                )
             drop_idx.append(idx)
             frozen = df.loc[[idx]].copy()
             frozen["freeze_reason"] = reason
@@ -416,17 +482,58 @@ def finalize_frame(df: pd.DataFrame) -> pd.DataFrame:
                           kind="mergesort").reset_index(drop=True)
 
 
-def build_all(root: Path) -> dict:
-    root = Path(root)
+def _detect_layout(root: Path, layout: str) -> str:
+    if layout not in {"auto", "portable", "archive"}:
+        raise ValueError("layout must be auto, portable or archive")
+    if layout != "auto":
+        return layout
+    if (root / "manifests" / "indicator_catalog.json").is_file() and (root / "downloads").is_dir():
+        return "archive"
+    return "portable"
+
+
+def _load_layout(root: Path, layout: str):
+    if layout == "archive":
+        config = json.loads(json.dumps(DEFAULT_ARCHIVE_CONFIG))
+        catalog_path = root / "manifests" / "indicator_catalog.json"
+        catalog = json.loads(catalog_path.read_text(encoding="utf-8"))
+        def payload_path(iid: int) -> Path:
+            return root / "downloads" / ("cepalstat_ind_%d" % iid) / ("indicator_%d.json" % iid)
+        return config, catalog, payload_path
     in_dir = root / "inputs" / "latam"
     config = json.loads((in_dir / "config.json").read_text(encoding="utf-8"))
     catalog = json.loads((in_dir / "catalog.json").read_text(encoding="utf-8"))
+    def payload_path(iid: int) -> Path:
+        return in_dir / ("cepalstat_ind_%d" % iid) / ("indicator_%d.json" % iid)
+    return config, catalog, payload_path
+
+
+def build_all(root: Path, out_root=None, layout: str = "auto") -> dict:
+    root = Path(root).resolve()
+    layout = _detect_layout(root, layout)
+    config, catalog, payload_path = _load_layout(root, layout)
+    if out_root is None:
+        if layout == "archive":
+            raise ValueError("archive layout requires an explicit isolated --out-root; refusing to write into source archive")
+        out_base = root
+    else:
+        out_base = Path(out_root).resolve()
+        if out_base == root or root in out_base.parents:
+            raise ValueError("out-root must be outside the source root/archive")
+        prospective = [
+            out_base / "clean" / "cepalstat_latam_subnational_gdp_1992_latest.parquet",
+            out_base / "auxiliary" / "cepalstat_taxes_fisim.parquet",
+            out_base / "manifests" / "cepalstat_build_summary.json",
+        ]
+        existing = [str(p) for p in prospective if p.exists()]
+        if existing:
+            raise FileExistsError("refusing to overwrite existing output file(s): " + "; ".join(existing))
+
     frames, aux_frames = [], []
     n_included = 0
     for item in catalog["indicators"]:
         iid = int(item["indicator_id"])
-        payload_path = in_dir / ("cepalstat_ind_%d" % iid) / ("indicator_%d.json" % iid)
-        payload = json.loads(payload_path.read_text(encoding="utf-8"))
+        payload = json.loads(payload_path(iid).read_text(encoding="utf-8"))
         cfg = parse_indicator(item, payload, config)
         if not cfg["included"]:
             continue
@@ -438,24 +545,41 @@ def build_all(root: Path) -> dict:
         frames.append(main_df)
         if len(aux_df):
             aux_frames.append(aux_df)
-    main = pd.concat(frames, ignore_index=True)
-    aux = pd.concat(aux_frames, ignore_index=True) if aux_frames else pd.DataFrame(columns=ALL_COLUMNS)
+    if not frames:
+        raise ValueError("No clean data produced")
+    combined_main = finalize_frame(pd.concat(frames, ignore_index=True))
     main, frozen = freeze_baseyear_conflicts(
-        main, config.get("conflict_pairs", []), year=int(config.get("conflict_year", 2018)))
+        combined_main, config.get("conflict_pairs", []), year=int(config.get("conflict_year", 2018)))
     main = finalize_frame(main)
-    clean_path = root / "clean" / "cepalstat_latam_subnational_gdp_1992_latest.parquet"
+    frozen = frozen.reset_index(drop=True) if len(frozen) else frozen
+    aux = (finalize_frame(pd.concat(aux_frames, ignore_index=True)) if aux_frames
+           else pd.DataFrame(columns=ALL_COLUMNS))
+
+    clean_path = out_base / "clean" / "cepalstat_latam_subnational_gdp_1992_latest.parquet"
+    aux_path = out_base / "auxiliary" / "cepalstat_taxes_fisim.parquet"
+    if layout == "archive":
+        frozen_path = out_base / "auxiliary" / "qa_ecuador_4951_4955_frozen_conflicts.parquet"
+    else:
+        frozen_path = out_base / "auxiliary" / "cepalstat_qa_frozen_conflicts.parquet"
     write_parquet_atomic(main, clean_path)
-    write_parquet_atomic(aux, root / "auxiliary" / "cepalstat_taxes_fisim.parquet")
-    write_parquet_atomic(frozen, root / "auxiliary" / "cepalstat_qa_frozen_conflicts.parquet")
-    summary = {"created_at_utc": utc_now(), "source_key": SOURCE_KEY,
+    write_parquet_atomic(aux, aux_path)
+    write_parquet_atomic(frozen, frozen_path)
+    if layout == "archive":
+        frozen.to_csv(out_base / "auxiliary" / "qa_ecuador_4951_4955_frozen_conflicts.csv",
+                      index=False, encoding="utf-8-sig")
+    summary = {"created_at_utc": utc_now(), "source_key": SOURCE_KEY, "layout": layout,
                "n_catalog_indicators": len(catalog["indicators"]),
                "n_included_indicators": n_included,
                "clean_rows": int(len(main)), "auxiliary_rows": int(len(aux)),
                "frozen_rows": int(len(frozen)),
                "years": [int(main["year"].min()), int(main["year"].max())] if len(main) else [],
                "units": sorted(main["unit"].unique().tolist()),
-               "measures": sorted(main["measure"].unique().tolist())}
-    man = root / "manifests"
+               "measures": sorted(main["measure"].unique().tolist()),
+               "license_status": config.get("license_status", "restricted_internal_use"),
+               "clean_path": "clean/cepalstat_latam_subnational_gdp_1992_latest.parquet",
+               "auxiliary_path": "auxiliary/cepalstat_taxes_fisim.parquet",
+               "frozen_path": frozen_path.relative_to(out_base).as_posix()}
+    man = out_base / "manifests"
     man.mkdir(parents=True, exist_ok=True)
     (man / "cepalstat_build_summary.json").write_text(
         json.dumps(summary, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
@@ -465,9 +589,11 @@ def build_all(root: Path) -> dict:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description="Portable CEPALSTAT regional accounts cleaner")
-    ap.add_argument("--root", default=str(Path.cwd()))
+    ap.add_argument("--root", default=str(Path.cwd()), help="portable input root or archive root")
+    ap.add_argument("--out-root", default=None, help="isolated output root (required for archive layout)")
+    ap.add_argument("--layout", choices=["auto", "portable", "archive"], default="auto")
     args = ap.parse_args(argv)
-    build_all(Path(args.root).resolve())
+    build_all(Path(args.root).resolve(), out_root=args.out_root, layout=args.layout)
     return 0
 
 

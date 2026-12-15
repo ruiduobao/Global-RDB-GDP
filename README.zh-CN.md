@@ -1,0 +1,28 @@
+# Global-RDB-GDP
+
+[English](README.md)
+
+Global-RDB-GDP 是有来源记录的国家及次国家 GDP 与增加值（GVA）数据目录，附部分可复现代码。参考清单记录 **16 张按来源清洗的主表**，并单列巴西、哥伦比亚市级候选和印度尼西亚 PURR 区县候选扩展。它不是一套统一协调的全球估计，**尚未格网化**，不覆盖全部辖区、年份或行业，也没有独立网站。
+
+## 获取与授权状态
+
+**能否下载只由 [metadata/distribution.csv](metadata/distribution.csv) 中实际列出的附件行及其对应的 GitHub Release 决定。** 16 表目录和[覆盖表](metadata/coverage.csv)不是可下载性清单：其中的记录或 `true` 标志只表示来源覆盖，不代表提供下载。[发布政策](metadata/release_policy.csv)单独记录权利决定（`allow` 或 `hold`），`hold` 项不可下载。使用前请核对清单中的实际行、版本、附件名和校验值。
+
+[实际清单](metadata/distribution.csv)、[成员清单](metadata/members.csv)和[发布政策](metadata/release_policy.csv)记录当前已打包资产、原始 ZIP 成员、权利决定和暂扣项。可取得内容区分原始文件、格式转换副本（例如 GSM 经济工作表 XLSX→CSV）、选行子集（单独审核的 77 行 ADB-only 估计子集，并非完整 KIDB）以及清洗/派生表；这些类型不可互换，每个资产均在清单中逐项列明。市级数据的许可仅涉及单独的 DIVIPOLA 地理代码参考，不包含 DANE 市级 GVA 表。后续清单可能增补或变更资产，始终以实际行判断可下载性。DOSE/GSM 和 Kummu 的共享资产是去除受限字段的精简派生导出，并非内部完整清洗表。详见[来源与发布边界](docs/sources.md)、[DATA_LICENSES.md](DATA_LICENSES.md)和[下载说明](docs/downloads.md)。
+
+本仓库代码目前不额外授予许可。各来源的权利和署名要求见 [DATA_LICENSES.md](DATA_LICENSES.md)、[来源与引用](docs/sources.md) 和 [metadata/sources.csv](metadata/sources.csv)。链接可访问不等于授权证据；数据可公开获取，也不等于允许再分发。
+
+## 建议阅读
+
+- [方法与口径](docs/methods.md)：状态、GDP/GVA、零值与缺失、预测、地理层级、来源重叠及 NZL 58→44 别名示例。
+- [来源与引用](docs/sources.md)：逐来源引用格式、官方地址、DOI 或产品编号、版本、证据、权利及文件级与来源级边界。
+- [字段字典](docs/field-dictionary.md)：清洗字段、元数据字段和发布清单语义。
+- [机器可读表映射](metadata/tables.csv)、[实测覆盖](metadata/coverage.csv)、[来源登记表](metadata/sources.csv)、[发布政策](metadata/release_policy.csv)、[实际发布清单](metadata/distribution.csv)、[成员清单](metadata/members.csv)和[上下游关系](metadata/upstream_edges.csv)。
+- [下载与校验](docs/downloads.md)、[独立元数据/数据/发布复测](docs/verification.md)和[维护说明](docs/maintenance.md)。
+- [复现说明](docs/reproduce.md)（部分覆盖：六张清洗主表）、[从原始档案重建四张分发表](docs/from-archives.md)、[国家年度宽表](docs/country-tables.md)、[覆盖标志导出](docs/coverage-export.md)、[ADB-only KIDB 子集校验](docs/adb-subset.md)、[印尼 PURR 转换工具](docs/indonesia.md)、[印尼 PURR/BPS 引用](docs/indonesia-sources.md)、[整合流水线](docs/integration.md)、[补充来源清洗模块](docs/additional-sources.md)和[维护工具](docs/maintenance-tools.md)。这些组件不能合并理解为完整的一键重建。
+
+## 重要使用限制
+
+覆盖审计使用 223 个基础统计实体，包含地区、属地等经济体，不是 223 个主权国家。审计窗口为 1992–2026 年，但每张表的实际年份不同。`level=-1` 表示未确证层级或统计/特殊地理单元，不应当作行政层级。GDP、GVA、人均和每就业者指标含义不同；目录中的 2026 年记录是预测，不是统计实绩。同一实体年可能同时有多个来源和多种价格口径：**严禁跨来源、跨价格、跨单位、跨层级或跨行业直接加总或平均**。正式 QA 标记 36,839 条零值复核行（GDP 479 条，GVA 36,360 条）；零值不等于缺失，也不自动等于可用的报告金额。
+
+请引用各数据提供者和实际使用的版本。引用与依据见[来源与引用](docs/sources.md)；本仓库未声明数据 DOI。

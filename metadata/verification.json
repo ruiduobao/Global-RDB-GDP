@@ -1,0 +1,88 @@
+{
+  "generated_utc": "2026-12-15T17:12:42+00:00",
+  "scope": "static metadata/release-manifest/semantic checks + local clean-table recomputation + packaged asset verification",
+  "status": "pass",
+  "checks": {
+    "sources": 64,
+    "tables": 16,
+    "coverage_rows": 17,
+    "edges": 78,
+    "metadata_total_rows": 9480203,
+    "release_policy_items": 91,
+    "release_policy_allow_items": 49,
+    "semantic_negative_tests_passed": 10,
+    "semantic_negative_tests_total": 10,
+    "manifest_file_rows": 49,
+    "manifest_assets": 27,
+    "manifest_clean_assets": 20,
+    "manifest_raw_assets": 7,
+    "manifest_members_rows": 29,
+    "manifest_policy_items_not_in_manifest": 0,
+    "distribution_checked": true,
+    "release_dir_assets_verified": 27,
+    "resolution_self_test_passed": true,
+    "data_recomputed_tables": 16,
+    "data_recomputed_table_sources_matched": 17,
+    "data_recomputed_total_rows": 9480203,
+    "formal_qa_zero_value_review_rows": 36839,
+    "formal_release_zero_value_review_by_measure": {
+      "GDP": 479,
+      "GVA": 36360
+    }
+  },
+  "semantic_negative_tests": [
+    {
+      "name": "baseline_valid_manifest",
+      "passed": true,
+      "failures": 0
+    },
+    {
+      "name": "mixed_in_hold_table_rejected",
+      "passed": true,
+      "expected_check": "asset_not_in_release_policy"
+    },
+    {
+      "name": "hold_source_status_inconsistent_rejected",
+      "passed": true,
+      "expected_check": "release_policy_source_status_inconsistent"
+    },
+    {
+      "name": "manifest_header_misalignment_rejected",
+      "passed": true,
+      "expected_check": "schema_mismatch"
+    },
+    {
+      "name": "empty_attribution_rejected",
+      "passed": true,
+      "expected_check": "manifest_empty_attribution"
+    },
+    {
+      "name": "industry_as_gdp_amount_rejected",
+      "passed": true,
+      "expected_check": "gdp_amount_non_total_sector"
+    },
+    {
+      "name": "model_fill_as_gdp_amount_rejected",
+      "passed": true,
+      "expected_check": "model_or_percapita_as_amount"
+    },
+    {
+      "name": "raw_member_count_mismatch_rejected",
+      "passed": true,
+      "expected_check": "manifest_member_count_mismatch"
+    },
+    {
+      "name": "member_digest_mismatch_rejected",
+      "passed": true,
+      "expected_check": "members_digest_mismatch"
+    },
+    {
+      "name": "manifest_source_policy_mismatch_rejected",
+      "passed": true,
+      "expected_check": "asset_not_in_release_policy"
+    }
+  ],
+  "failures": [],
+  "warnings": [],
+  "remote_checks": null
+}

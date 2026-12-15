@@ -6,7 +6,7 @@ This file records the data citation, BPS institutional attribution and the 11 di
 
 - Johan, N., & Hillberry, R. (2026). *Subnational GDP for Indonesia: A District-Level Panel, 1996-2025* (v1.0) [Data set]. Purdue University Research Repository. DOI: `https://doi.org/10.4231/FWEQ-VE94`. PURR publication page: `https://purr.purdue.edu/publications/5221/1`. PURR deposit licence: CC BY 4.0 (`https://creativecommons.org/licenses/by/4.0/legalcode`).
 - **BPS institutional attribution:** All 11 upstream BPS publications are authored by **BPS-Statistics Indonesia (Badan Pusat Statistik)**. Cite BPS-Statistics Indonesia as the author of the publications below; do not attribute them to the PURR compilers or imply BPS/Purdue endorsement.
-- **BPS Terms of Use clause 13:** reuse requires the publication title, author where applicable, access date and a direct `bps.go.id` link. The BPS terms evidence archived with the project is `97_distribution/rights/official_downloads/bps/term-of-use.html`.
+- **BPS Terms of Use clause 13:** reuse requires the publication title, author where applicable, access date and a direct `bps.go.id` link. Official BPS Terms of Use page: <https://www.bps.go.id/en/term-of-use>.
 
 ## Modification and redistribution note
 
@@ -14,7 +14,7 @@ The two raw PURR replication-output CSVs (`panel_pdrb_total_2000bounds.csv`, `pa
 
 ## Source of the citations
 
-The publication dates, titles, accessed dates and direct links in the table below are **transcribed/cited from** Johan & Hillberry (2026), PURR replication package, `data_guide.md` / `data_guide.pdf`, **Appendix A2, “BPS publication citations”, Table 4 — “Full citations for the 11 archival BPS publications underlying the 21 source files above”**. The archived local copy used is `94_extensions/12_global_compilations/evidence/indonesia_probe/data_guide.md` (identical table in `94_extensions/12_global_compilations/raw/extracted/indonesia_purr_replication/docs/data_guide.md` and `.../docs/data_guide.pdf`). The links and access dates are transcribed from that table and have not been independently re-fetched for this release; they are not a claim that BPS content is available unchanged forever. Table 4 notes that the access dates reflect when the project's PDF extract was made, not a later verification pass.
+The publication dates, titles, accessed dates and direct links in the table below are **transcribed/cited from** Johan & Hillberry (2026), PURR replication package, public `data_guide.md` / `data_guide.pdf` (DOI: <https://doi.org/10.4231/FWEQ-VE94>; publication page: <https://purr.purdue.edu/publications/5221/1>), **Appendix A2, “BPS publication citations”, Table 4 — “Full citations for the 11 archival BPS publications underlying the 21 source files above”**. The links and access dates are transcribed from that table and have not been independently re-fetched for this release; they are not a claim that BPS content is available unchanged forever. Table 4 notes that the access dates reflect when the project's PDF extract was made, not a later verification pass.
 
 | # | Source file(s) mapped in PURR Tables 2–3 | Citation (author, publication date, title, accessed date and direct link) |
 |---:|---|---|

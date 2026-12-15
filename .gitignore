@@ -1,0 +1,91 @@
+# Local data, derived outputs and extraction working trees
+/data/
+/downloads/
+/raw/
+/clean/
+/auxiliary/
+/audit/
+/extracted/
+/manifests/
+/logs/
+/work/
+/tmp/
+/scratch/
+
+# Downloaded or derived tabular/binary data must not enter version control.
+*.parquet
+*.feather
+*.arrow
+*.h5
+*.hdf5
+*.nc
+*.tif
+*.tiff
+*.gpkg
+*.dbf
+*.shp
+*.prj
+*.cpg
+*.zip
+*.rar
+*.7z
+*.xlsx
+*.xls
+*.dta
+*.sav
+*.csv
+*.tsv
+*.part
+*.bak
+# Reviewed public metadata tables at the repository root (exact files only).
+!metadata/distribution.csv
+!metadata/members.csv
+!metadata/sources.csv
+!metadata/upstream_edges.csv
+!metadata/tables.csv
+!metadata/coverage.csv
+!metadata/release_policy.csv
+# Five reviewed, self-authored integration rule tables. Keep exact filenames only;
+# do not replace these lines with a directory-wide CSV exception.
+!pipeline/integration/rules/entity_catalog_schema.csv
+!pipeline/integration/rules/field_dictionary.csv
+!pipeline/integration/rules/level_cautions.csv
+!pipeline/integration/rules/license_policy.csv
+!pipeline/integration/rules/source_priority.csv
+
+# Private material, credentials and local configuration
+/private/
+*.private
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+credentials*
+secrets*
+*secret*
+*token*
+*.log
+
+# Python caches and local environments
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.venv/
+/venv/
+/venv*/
+
+# Editor and operating-system clutter
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp
+*~
