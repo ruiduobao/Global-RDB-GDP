@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "description": "Rights-review umbrella and project-generated source IDs used in manifests. Each non-project key resolves to existing source rows; project keys declare that no upstream source row exists. These keys do not add rows to the 64-row sources.csv registry.",
+  "description": "Rights-review umbrella and project-generated source IDs used in manifests. Each non-project key resolves to existing source rows; project keys declare that no upstream source row exists. These keys do not add rows to the 66-row sources.csv registry.",
   "source_ids": {
     "WDI": {
       "kind": "derived_table_umbrella",

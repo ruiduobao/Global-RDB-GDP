@@ -18,8 +18,8 @@
   "issues": [
     {"id": "QA-01", "severity": "high", "state": "open", "target_round": 4, "summary": "PURR fixed 2000 candidate has 4 bps_code groups overlapping by year: 51 rows, 11 district-years, 38 duplicate five-tuple rows. New corrected version needed."},
     {"id": "QA-02", "severity": "medium", "state": "open", "target_round": 4, "summary": "Blank entity_key: 2,421 model/per-capita rows, 24 BES usable amount rows at level -1; add explicit mapping/coverage note without strict coverage inflation."},
-    {"id": "C01", "severity": "medium", "state": "documented", "target_round": 1, "summary": "UN:835/836 only level -1 UNSD scopes; not national totals."},
-    {"id": "C04", "severity": "medium", "state": "documented", "target_round": 1, "summary": "Regional amount flag is not strict subnational GDP count; report pyramid."},
+    {"id": "COV-01", "severity": "medium", "state": "documented", "target_round": 1, "summary": "UN:835/836 only level -1 UNSD scopes; not national totals."},
+    {"id": "COV-04", "severity": "medium", "state": "documented", "target_round": 1, "summary": "Regional amount flag is not strict subnational GDP count; report pyramid."},
     {"id": "QA-03", "severity": "low", "state": "open", "target_round": 4, "summary": "A05 P3 n_pairs_extended inconsistent with extended detail table."},
     {"id": "F01", "severity": "low", "state": "closed", "target_round": 1, "summary": "Stale planned-release wording corrected in docs/downloads.md."},
     {"id": "F03", "severity": "low", "state": "open", "target_round": 7, "summary": "Seven umbrella/derived rights source_ids not in source registry; additive registry mapping proposed."},

@@ -460,10 +460,10 @@ S.append(source('BPS_PDRB_IDN', citation_key='BPS-IDN',
                 citation='Badan Pusat Statistik (BPS), Indonesia. Subnational gross regional domestic product (PDRB) statistics used in PURR, as harmonised to 2000-vintage boundaries in PURR v1.0 (2026); BPS Terms of Use clause 13 citation terms. https://www.bps.go.id/en.',
                 title='BPS subnational PDRB statistics (upstream of PURR Indonesia panel)', provider='Badan Pusat Statistik (BPS), Indonesia',
                 official_url='https://www.bps.go.id/en', doi='', access_date='', source_kind='official_statistical_source', data_scope='gdp_amount',
-                version='BPS PDRB inputs as documented in PURR v1.0; both fixed-2000 and native PURR candidate tables kept separate',
-                source_years='1996–2025 as represented in PURR; PURR fixed candidate 23,742 rows, native candidate 31,030 rows; BPS native series must be checked separately',
-                version_note='PURR candidate metadata identifies BPS PDRB as upstream. PURR fixed 2000-vintage boundaries aggregate post-2000 splits; the native candidate keeps source-native district identities and child districts. Both are promoted as separate tables and must not be mixed. PURR data guide Table 4 lists per-publication BPS citations requirements.',
-                evidence_basis='PURR candidate metadata and data guide cite BPS PDRB and BPS Terms of Use clause 13; BPS pages were not separately queried for this snapshot. The fixed and native candidate outputs retain source-native and BPS citation fields.',
+                version='BPS PDRB inputs as documented in PURR v1.0; corrected fixed-2000 v2 and native PURR candidate tables kept separate',
+                source_years='1996–2025 as represented in PURR; corrected PURR fixed-boundary v2 candidate 23,691 rows, native candidate 31,030 rows; BPS native series must be checked separately',
+                version_note='PURR candidate metadata identifies BPS PDRB as upstream. PURR fixed 2000-vintage boundaries aggregate post-2000 splits, with the corrected v2 quarantining alias-overlap rows (51 rows across 11 district-years, not distributed); the native candidate keeps source-native district identities and child districts. Both are promoted as separate tables and must not be mixed. PURR data guide Table 4 lists per-publication BPS citations requirements.',
+                evidence_basis='PURR candidate metadata and data guide cite BPS PDRB and BPS Terms of Use clause 13; BPS pages were not separately queried for this snapshot. The corrected fixed v2 and native candidate outputs retain source-native and BPS citation fields.',
                 license_status='verified_with_caveats', rights_url='https://purr.purdue.edu/publications/5221/1',
                 redistribution_status='allowed_with_attribution_and_citation', clean_tables='',
                 record_note='Upstream statistical source, not one of the 16 clean tables. BPS Terms of Use clause 13 requires per-publication citation (title, author if applicable, access date and direct bps.go.id link) for BPS publications used, as listed in PURR data guide Table 4; no BPS or Purdue endorsement is implied. The fixed-2000 harmonised panel and native panel are separate versions and must not be mixed.'))
@@ -473,12 +473,38 @@ S.append(source('PURR_IDN_PDRB_2000BOUNDS', citation_key='PURR-IDN',
                 title='Subnational GDP for Indonesia: A District-Level Panel, 1996–2025', provider='Nayfa Johan and Russell Hillberry, Purdue University; Purdue University Research Repository (PURR)',
                 official_url='https://purr.purdue.edu/publications/5221/1', doi='10.4231/FWEQ-VE94', access_date=A, source_kind='research_compilation', data_scope='gdp_amount',
                 version='PURR v1.0 (published 2026-10-12; data guide 2026-09-29); two separate conversions: fixed 2000-vintage boundaries and native',
-                source_years='1996–2025 (2024–2025 provisional); fixed candidate 23,742 rows/54 columns (361 districts, 33 provinces); native candidate 31,030 rows/64 columns plus 4 quarantined header rows',
-                version_note='Two distinct promoted tables must not be mixed. Fixed candidate uses fixed 2000-vintage boundaries and aggregates post-2000 splits to 2000-vintage parents. Native candidate retains source-native district identities and child districts; 4 malformed header rows are excluded to a rejected-rows file. Nominal 2011 SNA2008 break; real bases 1993/2000/2010 distinct; pre-split aggregate rows and oil-excluded variant flagged.',
-                evidence_basis='PURR v1.0 deposit, data guide and candidate metadata; fixed 23,742 rows/54 columns and native 31,030 rows/64 columns; 7 fixed child-aggregate rows lack raw unit but have standardized IDR values; PURR page schema.org license and BPS Terms of Use clause 13 citation permission; fixed/native files are separate.',
+                source_years='1996–2025 (2024–2025 provisional); corrected fixed-boundary v2 candidate 23,691 rows/57 columns (361 districts, 33 provinces; 51 alias-overlap rows quarantined, not distributed); native candidate 31,030 rows/64 columns plus 4 quarantined header rows',
+                version_note='Two distinct promoted tables must not be mixed. Corrected fixed-boundary v2 uses fixed 2000-vintage boundaries and aggregates post-2000 splits to 2000-vintage parents; it adds qa_version, qa_note and qa_multi_identity_code and quarantines rows in years where one bps_code maps to two district-name-derived geo_ids. Native candidate retains source-native district identities and child districts; 4 malformed header rows are excluded to a rejected-rows file. Nominal 2011 SNA2008 break; real bases 1993/2000/2010 distinct; pre-split aggregate rows and oil-excluded variant flagged.',
+                evidence_basis='PURR v1.0 deposit, data guide and candidate metadata; corrected fixed v2 23,691 rows/57 columns (the older 23,742 rows/54 columns candidate is retained only in historical v0.1.0 and held out of v0.2.0) and native 31,030 rows/64 columns; 7 fixed child-aggregate rows lack raw unit but have standardized IDR values; PURR page schema.org license and BPS Terms of Use clause 13 citation permission; fixed/native files are separate.',
                 license_status='verified_with_caveats', rights_url='https://creativecommons.org/licenses/by/4.0/legalcode',
                 redistribution_status='allowed_with_attribution_and_citation', clean_tables='',
-                record_note='Separate single-country Indonesia extension, not one of the 16 main tables. Both fixed-2000 and native candidate tables (CSV/Parquet) are eligible but are separate versions: do not mix, splice or sum them together. PURR deposit is CC BY 4.0 with citation; BPS Terms of Use clause 13 per-publication citation applies upstream (title, author if applicable, access date, direct bps.go.id link; PURR data guide Table 4). No BPS/Purdue endorsement. Filter pre-split aggregate rows before summing; TOTAL and TOTAL_EX_OILGAS are separate; 2024–2025 provisional; 2011 nominal SNA break. Not gridded; total PDRB only, no sector breakdown.'))
+                record_note='Separate single-country Indonesia extension, not one of the 16 main tables. In v0.2.0 the corrected fixed-boundary v2 table and native candidate tables (CSV/Parquet) are eligible but are separate versions: do not mix, splice or sum them together. The pre-v2 fixed-boundary candidate is retained only in historical v0.1.0 and held out of v0.2.0. PURR deposit is CC BY 4.0 with citation; BPS Terms of Use clause 13 per-publication citation applies upstream (title, author if applicable, access date, direct bps.go.id link; PURR data guide Table 4). No BPS/Purdue endorsement. Filter pre-split aggregate rows before summing; TOTAL and TOTAL_EX_OILGAS are separate; 2024–2025 provisional; 2011 nominal SNA break. Not gridded; total PDRB only, no sector breakdown.'))
+
+S.append(source('US_BEA_REGIONAL', citation_key='BEA',
+                citation='U.S. Bureau of Economic Analysis (BEA). Regional Accounts: GDP by County, Metro, and Other Areas (CAGDP1) [Data set]. https://apps.bea.gov/regional/zip/CAGDP1.zip. Source release note: last updated December 2, 2026; archived and accessed 2026-12-16.',
+                title='Regional Accounts CAGDP1: GDP by county, metro and other areas', provider='U.S. Bureau of Economic Analysis (BEA)',
+                version='CAGDP1 ZIP archived 2026-12-16; release note: last updated December 2, 2026; series 2001-2025',
+                source_years='2001-2025; 51 state/DC and 3,127 county-equivalent rows',
+                official_url='https://apps.bea.gov/regional/zip/CAGDP1.zip', doi='', access_date='2026-12-16',
+                source_kind='official_statistical_dataset', data_scope='gdp_amount',
+                version_note='Official BEA estimates, not directly reported values; current-dollar and real chained-2017-dollar GDP. Connecticut legacy counties cover through 2023 and planning regions from 2024 and must not be summed across definitions. GeoFIPS follows the source; 3,127 county-equivalent units is not the ~3,143 county universe. CAGDP2 is not converted or released.',
+                evidence_basis='Official BEA Regional Accounts CAGDP1 ZIP and ALL_AREAS CSV; BEA FAQ 147 states public-domain reuse unless otherwise noted with citation appreciated; archived 2026-12-16; parser validates units and base year.',
+                license_status='verified', rights_url='https://www.bea.gov/help/faq/147',
+                redistribution_status='allowed_with_attribution', clean_tables='',
+                record_note='Separate subnational extension, not one of the 16 clean tables. BEA FAQ 147: U.S. government data are public domain unless otherwise noted, citation appreciated; no BEA endorsement implied. Official estimates, not direct reports. Do not sum Connecticut pre-2024 counties with 2024+ planning regions; 3,127 county-equivalent units is not a complete 3,143 county universe. CAGDP2 is not converted or released.'))
+
+S.append(source('KEN_KNBS_GCP', citation_key='KNBS',
+                citation='Kenya National Bureau of Statistics (KNBS). Gross County Product (GCP) by economic activities per county [Data set]. Humanitarian Data Exchange (HDX). https://data.humdata.org/dataset/kenya-gross-county-product-gcp-by-economic-activities-per-county. Accessed 2026-12-16.',
+                title='Gross County Product (GCP) by economic activities per county', provider='Kenya National Bureau of Statistics (KNBS), via Humanitarian Data Exchange (HDX)',
+                version='HDX dataset metadata license_id cc-by (CC BY 4.0); archived 2026-12-16; current prices 2013-2017 and constant 2017 prices',
+                source_years='2013-2017 current prices and constant 2017 prices; 47 counties; 282 total rows and 1,692 activity rows',
+                official_url='https://data.humdata.org/dataset/kenya-gross-county-product-gcp-by-economic-activities-per-county', doi='', access_date='2026-12-16',
+                source_kind='official_statistical_dataset', data_scope='gcp_amount',
+                version_note='GCP is a county gross value-added-type product, not market-price GDP, and excludes taxes less subsidies on products; it must not be summed to national GDP without a bridge. Values are KSh million. Component sums can differ from printed totals by at most 3 KSh million due to rounding and are not altered. County codes 1-47 are the identity; only whitespace/case spelling variants occur.',
+                evidence_basis='HDX dataset page and three KNBS XLSX workbooks (Table 4 current-price totals 2013-2017; Table 1 current-price 2017 activities; Table 2 constant-2017-price activities); license_id cc-by; archived 2026-12-16.',
+                license_status='verified_with_caveats', rights_url='https://creativecommons.org/licenses/by/4.0/legalcode',
+                redistribution_status='allowed_with_attribution', clean_tables='',
+                record_note='Separate Kenya subnational extension, not one of the 16 clean tables. CC BY 4.0 via HDX (license_id cc-by); attribute KNBS and HDX. GCP is not GDP and excludes taxes less subsidies on products; do not sum to national GDP without a bridge. 47 counties identified by codes 1-47; only whitespace/case name variants are present. Amounts in KSh million; residual between components and printed total is at most 3 KSh million due to rounding and is not altered.'))
 
 missing = set(reg) - {r['source_id'] for r in S}
 assert not missing, missing
@@ -791,7 +817,10 @@ with (root / 'metadata/coverage.csv').open('w', encoding='utf-8', newline='') as
     w.writerows(allcov)
 
 # Optional public-safe snapshot of the final rights allowlist (allow + hold decisions).
-final_src = panel / '97_distribution/rights/final/allowlist.csv'
+# Prefer the v0.2.0 allowlist when present, otherwise fall back to the earlier final allowlist.
+final_v020 = panel / '97_distribution/rights/final_v020/allowlist.csv'
+final_prev = panel / '97_distribution/rights/final/allowlist.csv'
+final_src = final_v020 if final_v020.is_file() else final_prev
 release_src = final_src if final_src.is_file() else (panel / '97_distribution/rights/releaseable_subset.csv')
 if release_src.is_file():
     def public_text(value):

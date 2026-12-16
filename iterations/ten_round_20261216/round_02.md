@@ -5,9 +5,9 @@ Date: 2026-12-16.
 ## Work completed
 
 - Revalidated all 26 extracted source values against the recorded evidence files and their SHA-256 values.
-- Built `national_2025_nonstrict_candidates.parquet/.csv` with two rows for Curaçao 2025 and New Caledonia 2025 (`status=source_estimate`, `usable_amount=False`, `primary_candidate=False`). These are official estimates, not strict reported values.
-- Built `fiscal_year_auxiliary_values.parquet/.csv`: 15 Gibraltar fiscal-year factor-cost values (2011/12–2025/26; latest two flagged preliminary/forecast) and two Isle of Man fiscal-year values. Calendar year is intentionally null and no fiscal-to-calendar mapping is asserted.
-- Built `national_gap_disposition_1992_2025.csv`: all 258 missing baseline entity-years classified as:
+- Built the internal 2025 non-strict candidates table with two rows for Curaçao 2025 and New Caledonia 2025 (`status=source_estimate`, `usable_amount=False`, `primary_candidate=False`). These are official estimates, not strict reported values.
+- Built the internal fiscal-year auxiliary values table: 15 Gibraltar fiscal-year factor-cost values (2011/12–2025/26; latest two flagged preliminary/forecast) and two Isle of Man fiscal-year values. Calendar year is intentionally null and no fiscal-to-calendar mapping is asserted.
+- Built the internal national-gap disposition table: all 258 missing baseline entity-years classified as:
   - 68 `not_fillable_component_scope` (`UN:835` Tanzania Mainland and `UN:836` Zanzibar are only level `-1` UNSD component records, not national totals);
   - 9 `has_nonstrict_estimate_only` (2025 IMF WEO estimates only);
   - 2 `collected_nonstrict_official_estimate` (the two newly collected official estimates above);

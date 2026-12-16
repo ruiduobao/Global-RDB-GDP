@@ -14,7 +14,7 @@ Frozen `formal_final_20261215_v2` strict coverage is unchanged: 7,324 / 7,582 na
 
 ## Issue tracker after Round 06
 
-See `issue_register.json`. Closed/documented items: F01, C01, C04, F06, QA-03, QA-01 repaired in new candidate (original frozen release asset untouched). Open residual items: QA-02 full versioned rebuild, F03 registry completeness, F04 GSM workbook note, F07 DOSE year wording, plus integration/release steps. QA-01 remains high until the corrected PURR v2 candidate is used by any future release rather than the original attachment.
+See `issue_register.json`. Closed/documented items: F01, COV-01, COV-04, F06, QA-03, QA-01 repaired in new candidate (original frozen release asset untouched). Open residual items: QA-02 full versioned rebuild, F03 registry completeness, F04 GSM workbook note, F07 DOSE year wording, plus integration/release steps. QA-01 remains high until the corrected PURR v2 candidate is used by any future release rather than the original attachment.
 
 ## Cross-check limits
 

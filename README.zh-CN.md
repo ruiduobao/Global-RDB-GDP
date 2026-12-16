@@ -2,13 +2,13 @@
 
 [English](README.md)
 
-Global-RDB-GDP 是有来源记录的国家及次国家 GDP 与增加值（GVA）数据目录，附部分可复现代码。参考清单记录 **16 张按来源清洗的主表**，并单列巴西、哥伦比亚市级候选和印度尼西亚 PURR 区县候选扩展。它不是一套统一协调的全球估计，**尚未格网化**，不覆盖全部辖区、年份或行业，也没有独立网站。
+Global-RDB-GDP 是有来源记录的国家及次国家 GDP 与增加值（GVA）数据目录，附部分可复现代码。仓库现已公开。当前数据版本为 **v0.2.0**，**v0.1.0 已被取代**并仅作为历史发布留存。参考清单记录 **16 张按来源清洗的主表**（这一目录只是内部参考目录，不是下载清单），并单列巴西、哥伦比亚市级候选、印度尼西亚 PURR 区县候选（v0.2.0 包含修正后的 v2 固定边界表）、美国 BEA 州/县 GDP 候选与肯尼亚 KNBS 县级 GCP 候选扩展。它不是一套统一协调的全球估计，**尚未格网化**，不覆盖全部辖区、年份或行业，也没有独立网站。
 
 ## 获取与授权状态
 
 **能否下载只由 [metadata/distribution.csv](metadata/distribution.csv) 中实际列出的附件行及其对应的 GitHub Release 决定。** 16 表目录和[覆盖表](metadata/coverage.csv)不是可下载性清单：其中的记录或 `true` 标志只表示来源覆盖，不代表提供下载。[发布政策](metadata/release_policy.csv)单独记录权利决定（`allow` 或 `hold`），`hold` 项不可下载。使用前请核对清单中的实际行、版本、附件名和校验值。
 
-[实际清单](metadata/distribution.csv)、[成员清单](metadata/members.csv)和[发布政策](metadata/release_policy.csv)记录当前已打包资产、原始 ZIP 成员、权利决定和暂扣项。可取得内容区分原始文件、格式转换副本（例如 GSM 经济工作表 XLSX→CSV）、选行子集（单独审核的 77 行 ADB-only 估计子集，并非完整 KIDB）以及清洗/派生表；这些类型不可互换，每个资产均在清单中逐项列明。市级数据的许可仅涉及单独的 DIVIPOLA 地理代码参考，不包含 DANE 市级 GVA 表。后续清单可能增补或变更资产，始终以实际行判断可下载性。DOSE/GSM 和 Kummu 的共享资产是去除受限字段的精简派生导出，并非内部完整清洗表。详见[来源与发布边界](docs/sources.md)、[DATA_LICENSES.md](DATA_LICENSES.md)和[下载说明](docs/downloads.md)。
+[实际清单](metadata/distribution.csv)、[成员清单](metadata/members.csv)和[发布政策](metadata/release_policy.csv)记录 v0.2.0 当前已打包资产、原始 ZIP 成员、权利决定和暂扣项：**33 个附件（26 个直发资产 + 7 个原始 ZIP，共 29 个原始成员）、55 行发布映射**，政策 99 项（55 项 `allow`、44 项 `hold`）。16 表目录和[覆盖表](metadata/coverage.csv)仍只是内部参考目录，不是下载清单。可取得内容区分原始文件、格式转换副本（例如 GSM 经济工作表 XLSX→CSV）、选行子集（单独审核的 77 行 ADB-only 估计子集，并非完整 KIDB）以及清洗/派生表；这些类型不可互换，每个资产均在清单中逐项列明。市级数据的许可仅涉及单独的 DIVIPOLA 地理代码参考，不包含 DANE 市级 GVA 表。v0.2.0 新增修正后的 PURR v2 固定边界表、美国 BEA CAGDP1 现价与 2017 链式不变价表和肯尼亚 KNBS 县级 GCP 表；BEA 与肯尼亚仍属独立扩展候选，不在 16 张主目录表内。内部 CUW/NCL `national_gaps` 表因许可未清不发布。后续清单可能增补或变更资产，始终以实际行判断可下载性。DOSE/GSM 和 Kummu 的共享资产是去除受限字段的精简派生导出，并非内部完整清洗表。详见[来源与发布边界](docs/sources.md)、[DATA_LICENSES.md](DATA_LICENSES.md)和[下载说明](docs/downloads.md)。
 
 本仓库代码目前不额外授予许可。各来源的权利和署名要求见 [DATA_LICENSES.md](DATA_LICENSES.md)、[来源与引用](docs/sources.md) 和 [metadata/sources.csv](metadata/sources.csv)。链接可访问不等于授权证据；数据可公开获取，也不等于允许再分发。
 

@@ -453,15 +453,39 @@ class BuildWorkflowTest(unittest.TestCase):
     def test_shipped_manifests_match_release_and_docs(self):
         dist = read_rows(REPO / 'metadata' / 'distribution.csv')
         members = read_rows(REPO / 'metadata' / 'members.csv')
-        self.assertEqual(len(dist), 49)
+        self.assertEqual(len(dist), 55)
         self.assertEqual(len(members), 29)
         self.assertEqual(sum(r['kind'] == 'raw' for r in dist), 29)
-        self.assertEqual(sum(r['kind'] == 'clean' for r in dist), 20)
+        self.assertEqual(sum(r['kind'] == 'clean' for r in dist), 26)
+        assets = {r['asset'] for r in dist}
+        self.assertEqual(len(assets), 33)
+        self.assertEqual(len({r['asset'] for r in dist if r['kind'] == 'clean'}), 26)
+        self.assertEqual(len({r['asset'] for r in dist if r['kind'] == 'raw'}), 7)
+        for name in ('idn_purr_pdrb_total_2000bounds_candidate_v2.csv',
+                     'idn_purr_pdrb_total_2000bounds_candidate_v2.parquet',
+                     'us_bea_cagdp1_admin_gdp_total.csv',
+                     'us_bea_cagdp1_admin_gdp_total.parquet',
+                     'ke_knbs_county_gcp_total.csv',
+                     'ke_knbs_county_gcp_total.parquet',
+                     'ke_knbs_county_gcp_activities_2017.csv',
+                     'ke_knbs_county_gcp_activities_2017.parquet'):
+            self.assertIn(name, assets)
+        self.assertNotIn('idn_purr_pdrb_total_2000bounds_candidate.csv', assets)
+        self.assertNotIn('idn_purr_pdrb_total_2000bounds_candidate.parquet', assets)
         text = (REPO / 'docs' / 'downloads.md').read_text(encoding='utf-8')
-        self.assertIn('gh release download v0.1.0 --repo ruiduobao/Global-RDB-GDP --dir downloads', text)
+        self.assertIn('gh release download v0.2.0 --repo ruiduobao/Global-RDB-GDP --dir downloads', text)
         self.assertIn('--verify-only', text)
         self.assertIn('tools/restore.py', text)
+        self.assertIn('public', text.lower())
+        self.assertNotIn('private repository', text.lower())
         self.assertFalse((REPO / 'LICENSE').exists())
+        help_run = subprocess.run([sys.executable, '-I', str(DOWNLOAD), '--help'],
+                                  capture_output=True, text=True)
+        self.assertEqual(help_run.returncode, 0, help_run.stderr)
+        self.assertIn('--tag v0.2.0', help_run.stdout)
+        self.assertIn('Public repository examples', help_run.stdout)
+        self.assertNotIn('Private repository example', help_run.stdout)
+        self.assertNotIn('v0.1.0', help_run.stdout)
 
 
 class VerificationSafetyTest(unittest.TestCase):

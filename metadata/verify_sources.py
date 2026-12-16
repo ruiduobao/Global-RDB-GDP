@@ -224,8 +224,8 @@ def allowed_source_status(row):
 
 def check_metadata(online_urls, failures, summary):
     _, sources = read_csv_rel('metadata/sources.csv')
-    if len(sources) != 64:
-        failures.append({'check': 'source_count', 'detail': f'expected 64, got {len(sources)}'})
+    if len(sources) != 66:
+        failures.append({'check': 'source_count', 'detail': f'expected 66, got {len(sources)}'})
     ids = [r['source_id'] for r in sources]
     if len(ids) != len(set(ids)):
         failures.append({'check': 'source_id_unique'})

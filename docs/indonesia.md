@@ -99,8 +99,16 @@ Fixed 2000-boundary panel:
   `province_canonical` (not derived from the BPS code prefix for pre-split rows).
 - Status priority: missing -> `derived_child_aggregate` ->
   `reported_pre_split_non_additive` -> `reported_provisional` -> `reported`.
-- Outputs: `idn_purr_pdrb_total_2000bounds_candidate.csv/.parquet` plus
-  `idn_purr_2000bounds_metadata.json` and `idn_purr_2000bounds_data_dictionary.json`.
+- Conversion outputs: `idn_purr_pdrb_total_2000bounds_candidate.csv/.parquet`
+  plus `idn_purr_2000bounds_metadata.json` and
+  `idn_purr_2000bounds_data_dictionary.json`. These conversion outputs are the
+  pre-repair candidate retained only as a historical v0.1.0 asset and held out
+  of v0.2.0. The current v0.2.0 fixed-boundary asset is the corrected
+  `idn_purr_pdrb_total_2000bounds_candidate_v2.csv/.parquet` (23,691 rows,
+  57 columns including `qa_version`, `qa_note`, `qa_multi_identity_code`),
+  produced by `pipeline/iterations/purr_repair.py` after quarantining 51 rows
+  across 11 alias-overlapping district-years; the quarantined rows are not
+  distributed.
 
 Native (unharmonized) panel:
 
@@ -162,10 +170,11 @@ and keyed/amount-multiset digests, and never prints raw monetary values.
 
 ## Validation status
 
-The independent recomputation against the current reference outputs reproduced 23,742 fixed rows (7 derived
+The independent recomputation against the archived conversion outputs reproduced 23,742 fixed rows (7 derived
 child aggregates, all with missing multiplier), 31,030 native rows (7,295 child
-rows), and 4 quarantined header rows. All fields, summary metrics and candidate
-CSV/parquet hashes match the final outputs in a fresh QA directory. When the
-source archive is updated, update `DEFAULT_FIXED_SHA256`,
+rows), and 4 quarantined header rows; all fields, summary metrics and candidate
+CSV/parquet hashes match in a fresh QA directory. The v0.2.0 corrected fixed-boundary candidate v2 retains
+23,691 of those rows, quarantines 51 alias-overlap rows across 11 district-years, and adds three QA columns with
+no retained value changed. When the source archive is updated, update `DEFAULT_FIXED_SHA256`,
 `DEFAULT_NATIVE_SHA256`, row-count defaults and any changed field assumptions,
 rerun the synthetic tests, and compare in a fresh empty output directory.

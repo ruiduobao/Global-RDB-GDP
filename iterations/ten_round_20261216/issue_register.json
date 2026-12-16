@@ -30,7 +30,7 @@
       "summary": "A05 P3 n_pairs_extended corrected to blank; P1/P2 unchanged"
     },
     {
-      "id": "C01",
+      "id": "COV-01",
       "severity": "medium",
       "state": "documented",
       "round_opened": 1,
@@ -38,7 +38,7 @@
       "summary": "UN:835/836 are level -1 component scopes only; denominator retained with explanation"
     },
     {
-      "id": "C04",
+      "id": "COV-04",
       "severity": "medium",
       "state": "documented",
       "round_opened": 1,

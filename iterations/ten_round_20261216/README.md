@@ -1,6 +1,6 @@
 # Ten-round Global-RDB-GDP improvement cycle (2026-12-16)
 
-This directory records a ten-round audit, collection, correction and verification cycle carried out on branch `iteration/ten-round-gdp-20261216`. The branch starts from the previously verified `main` commit `15a2d554750af966cc9f6c536b000005b97cd644`, which includes the private `v0.1.0` data release.
+This directory records a ten-round audit, collection, correction and verification cycle carried out on branch `iteration/ten-round-gdp-20261216`. The branch starts from the previously verified `main` commit `15a2d554750af966cc9f6c536b000005b97cd644`, which includes the `v0.1.0` data release. The later `v0.2.0` release supersedes `v0.1.0` as the current version; `v0.1.0` is retained only as history and this directory preserves the round-by-round record of how the corrected candidates were produced.
 
 ## Invariants
 

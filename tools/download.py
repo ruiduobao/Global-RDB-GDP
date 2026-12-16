@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Download public release assets or verify local/gh-downloaded assets offline.
 
---verify-only never imports or calls a network client. It performs no git/gh calls.
+The repository is public; no authentication is required. --verify-only never imports
+or calls a network client. It performs no git/gh calls.
 """
 import argparse
 import csv
@@ -249,18 +250,17 @@ def main():
         description=__doc__,
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog=(
-            'Public example:\n'
+            'Public repository examples (no authentication required; this tool never calls gh/git):\n'
             '  python -I tools/download.py --output downloads\n'
-            'Private repository example (run gh yourself; this tool never calls gh/git):\n'
-            '  gh release download v0.1.0 --repo OWNER/REPO --pattern "*" --dir downloads\n'
-            '  python -I tools/download.py --repo OWNER/REPO --tag v0.1.0 --output downloads --verify-only\n'
+            '  python -I tools/download.py --output downloads --verify-only\n'
+            '  python -I tools/download.py --repo OWNER/REPO --tag v0.2.0 --output downloads --verify-only\n'
             'A release is only an intended target, not an assertion that it exists.'
         )
     )
     p.add_argument('--manifest', type=Path, default=Path(__file__).resolve().parent.parent / 'metadata' / 'distribution.csv')
     p.add_argument('--members', type=Path, help='member audit table; defaults beside the manifest')
     p.add_argument('--repo', default='ruiduobao/Global-RDB-GDP', help='OWNER/REPO for public HTTPS downloads')
-    p.add_argument('--tag', default='v0.1.0')
+    p.add_argument('--tag', default='v0.2.0')
     p.add_argument('--output', type=Path, default=Path('downloads'))
     p.add_argument('--asset', action='append', help='asset name to select (repeatable)')
     p.add_argument('--verify-only', action='store_true', help='offline verification only; never use the network')

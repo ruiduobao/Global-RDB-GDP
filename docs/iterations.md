@@ -1,6 +1,6 @@
 # Iteration collection tools (Rounds 01–05)
 
-These portable modules document the reproducible code written during the ten-round cycle. They complement, and do not replace, the source catalog in `metadata/`. Outputs from these modules are internal candidate extensions, not the frozen 16-table catalog or the published `v0.1.0` attachments. No raw data or restricted values are included in the repository. All commands use `python -I -B -X utf8` from the repository root.
+These portable modules document the reproducible code written during the ten-round cycle. They complement, and do not replace, the source catalog in `metadata/`. Outputs from these modules are internal candidate extensions; the repository is public and the current data release is v0.2.0 (v0.1.0 is superseded and retained as history). Neither the frozen 16-table catalog nor the v0.2.0 attachments are replaced by these outputs. No raw data or restricted values are included in the repository. All commands use `python -I -B -X utf8` from the repository root.
 
 ## US BEA county/state GDP (`pipeline/iterations/bea_county.py`)
 
@@ -27,7 +27,7 @@ python -I -B -X utf8 pipeline/iterations/kenya_gcp.py \
 
 ## PURR fixed-boundary alias repair (`pipeline/iterations/purr_repair.py`)
 
-The published PURR fixed-2000-boundary candidate contains ten `bps_code` values with two district-name-derived geo_ids; four groups overlap in years (`1304`, `2102`, `7103`, `7602`), giving 51 rows / 11 district-years / 38 duplicated rows covering 19 duplicated `bps_code×year×sector×price×unit` keys. `repair_purr_fixed()` writes a new candidate version by quarantining every row in the overlapping year sets (23,742→23,691 rows), keeping all other values unchanged and verifying key uniqueness. It does not invent a boundary concordance or edit the frozen input. The original candidate remains in the earlier extension and `v0.1.0` until a future release explicitly replaces it.
+The PURR fixed-2000-boundary candidate contains ten `bps_code` values with two district-name-derived geo_ids; four groups overlap in years (`1304`, `2102`, `7103`, `7602`), giving 51 rows / 11 district-years / 38 duplicated rows covering 19 duplicated `bps_code×year×sector×price×unit` keys. `repair_purr_fixed()` writes a new candidate version by quarantining every row in the overlapping year sets (23,742→23,691 rows), keeping all other values unchanged and verifying key uniqueness. It does not invent a boundary concordance or edit the frozen input. v0.2.0 already publishes the corrected PURR v2 fixed-boundary table; the older 23,742-row normalization candidate is withdrawn to v0.1.0 history only, and the repair CLI is retained here for reproducibility. The raw upstream CSV is unchanged.
 
 ```text
 python -I -B -X utf8 pipeline/iterations/purr_repair.py \
