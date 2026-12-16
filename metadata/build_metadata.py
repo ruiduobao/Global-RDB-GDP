@@ -811,7 +811,7 @@ if release_src.is_file():
         if rel.startswith('02_dose/downloads/gsm_v1.0_xlsx/'):
             prefix = '02_dose/downloads/gsm_v1.0_xlsx/'
             rel = ''
-            note = 'GSM V1.0 workbook; exact filename is recorded in the actual release manifest when packaged.'
+            note = 'GSM V1.0 workbook; held out of the distribution because its container carries document properties and technical packaging restrictions; use the published format-converted economic CSV instead.'
         elif any(x in rel for x in ('{{', 'SECRET')):
             prefix = rel.rsplit('/', 1)[0] + '/' if '/' in rel else ''
             rel = ''

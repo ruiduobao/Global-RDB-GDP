@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.0",
+  "description": "Rights-review umbrella and project-generated source IDs used in manifests. Each key resolves to existing source rows or a project-generated class; these are not additional upstream sources and do not change the 64-row sources.csv registry.",
+  "source_ids": {
+    "WDI": {
+      "kind": "derived_table_umbrella",
+      "members": [
+        "WDI_NY.GDP.MKTP.CN",
+        "WDI_NY.GDP.MKTP.KD",
+        "WDI_NY.GDP.MKTP.PP.CD",
+        "WDI_NY.GDP.MKTP.PP.KD",
+        "WDI_NV.AGR.TOTL.CN",
+        "WDI_NV.IND.TOTL.CN",
+        "WDI_NV.SRV.TOTL.CN",
+        "WDI_NV.AGR.TOTL.KD",
+        "WDI_NV.IND.TOTL.KD",
+        "WDI_NV.SRV.TOTL.KD",
+        "WDI_NV.IND.MANF.CN",
+        "WDI_NV.IND.MANF.KD",
+        "WDI_NY.GDP.PCAP.CD",
+        "WDI_NY.GDP.PCAP.KD",
+        "WDI_NY.GDP.PCAP.PP.KD",
+        "WDI_NY.GDP.PCAP.PP.CD"
+      ],
+      "note": "Combined WDI clean table and raw ZIP; cite the member indicators listed in sources.csv and retain World Bank terms."
+    },
+    "EUROSTAT_NA": {
+      "kind": "derived_table_umbrella",
+      "members": ["EUROSTAT_nama_10_gdp", "EUROSTAT_nama_10_a10"],
+      "note": "National Eurostat clean table and raw ZIP; XK rows carry non-commercial reuse limits."
+    },
+    "DOSE_GSM_PANEL": {
+      "kind": "derived_table_umbrella",
+      "members": ["DOSE_V2_18", "GSM_GDP_V1_0"],
+      "note": "Economy-key-only combined panel; full GADM-bearing table is held."
+    },
+    "GSM_GDP_V1_0_CSV": {
+      "kind": "format_converted_member",
+      "members": ["GSM_GDP_V1_0"],
+      "note": "Economic worksheet converted from XLSX to CSV; upstream GSM terms and citation carry through."
+    },
+    "PURR_IDN_PDRB_TOTAL": {
+      "kind": "derived_table_umbrella",
+      "members": ["PURR_IDN_PDRB_2000BOUNDS"],
+      "note": "PURR Indonesia district candidates; native-boundary extension is recorded separately in 94_extensions/12_global_compilations and is not a separate row in sources.csv."
+    },
+    "PROJECT_COVERAGE_FLAGS": {
+      "kind": "project_generated",
+      "members": [],
+      "note": "Project-generated boolean coverage summary; no third-party data licence and no unified project licence."
+    },
+    "GROUP_CODE": {
+      "kind": "project_code",
+      "members": [],
+      "note": "Rights-review key for project-authored scripts that were not distributed; not an upstream data source."
+    }
+  }
+}
