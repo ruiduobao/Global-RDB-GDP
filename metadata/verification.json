@@ -1,8 +1,9 @@
 {
-  "generated_utc": "2026-12-15T17:12:42+00:00",
+  "generated_utc": "2026-12-16T03:20:20+00:00",
   "scope": "static metadata/release-manifest/semantic checks + local clean-table recomputation + packaged asset verification",
   "status": "pass",
   "checks": {
+    "source_resolution_aliases": 7,
     "sources": 64,
     "tables": 16,
     "coverage_rows": 17,

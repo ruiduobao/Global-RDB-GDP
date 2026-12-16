@@ -19,7 +19,7 @@ Global-RDB-GDP 是有来源记录的国家及次国家 GDP 与增加值（GVA）
 - [字段字典](docs/field-dictionary.md)：清洗字段、元数据字段和发布清单语义。
 - [机器可读表映射](metadata/tables.csv)、[实测覆盖](metadata/coverage.csv)、[来源登记表](metadata/sources.csv)、[发布政策](metadata/release_policy.csv)、[实际发布清单](metadata/distribution.csv)、[成员清单](metadata/members.csv)和[上下游关系](metadata/upstream_edges.csv)。
 - [下载与校验](docs/downloads.md)、[独立元数据/数据/发布复测](docs/verification.md)和[维护说明](docs/maintenance.md)。
-- [复现说明](docs/reproduce.md)（部分覆盖：六张清洗主表）、[从原始档案重建四张分发表](docs/from-archives.md)、[国家年度宽表](docs/country-tables.md)、[覆盖标志导出](docs/coverage-export.md)、[ADB-only KIDB 子集校验](docs/adb-subset.md)、[印尼 PURR 转换工具](docs/indonesia.md)、[印尼 PURR/BPS 引用](docs/indonesia-sources.md)、[整合流水线](docs/integration.md)、[补充来源清洗模块](docs/additional-sources.md)和[维护工具](docs/maintenance-tools.md)。这些组件不能合并理解为完整的一键重建。
+- [复现说明](docs/reproduce.md)（部分覆盖：六张清洗主表）、[从原始档案重建四张分发表](docs/from-archives.md)、[国家年度宽表](docs/country-tables.md)、[覆盖标志导出](docs/coverage-export.md)、[ADB-only KIDB 子集校验](docs/adb-subset.md)、[印尼 PURR 转换工具](docs/indonesia.md)、[印尼 PURR/BPS 引用](docs/indonesia-sources.md)、[整合流水线](docs/integration.md)、[补充来源清洗模块](docs/additional-sources.md)、[迭代采集解析器](docs/iterations.md)和[维护工具](docs/maintenance-tools.md)。这些组件不能合并理解为完整的一键重建。
 
 ## 重要使用限制
 

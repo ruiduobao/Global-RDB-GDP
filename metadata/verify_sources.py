@@ -171,23 +171,51 @@ def check_urls_and_links(failures):
     return urls
 
 
+def load_source_resolution():
+    path = ROOT / 'metadata/source_id_resolution.json'
+    if not path.is_file():
+        return {'source_ids': {}}
+    with path.open(encoding='utf-8') as fh:
+        data = json.load(fh)
+    return data
+
+
 def resolve_policy_sources(alias, sources):
     ids = {r['source_id']: r for r in sources}
     if alias in ids:
         return [alias]
-    if alias == 'WDI':
-        return [sid for sid, row in ids.items() if row.get('citation_key') == 'WDI']
-    if alias == 'EUROSTAT_NA':
-        return [x for x in ('EUROSTAT_nama_10_gdp', 'EUROSTAT_nama_10_a10') if x in ids]
-    if alias == 'DOSE_GSM_PANEL':
-        return [x for x in ('DOSE_V2_18', 'GSM_GDP_V1_0') if x in ids]
-    if alias == 'GSM_GDP_V1_0_CSV':
-        return ['GSM_GDP_V1_0'] if 'GSM_GDP_V1_0' in ids else []
-    if alias == 'PURR_IDN_PDRB_TOTAL':
-        return [x for x in ('PURR_IDN_PDRB_2000BOUNDS', 'BPS_PDRB_IDN') if x in ids]
-    if alias == 'PROJECT_COVERAGE_FLAGS':
+    entry = load_source_resolution().get('source_ids', {}).get(alias)
+    if not entry:
         return []
-    return []
+    if entry.get('kind') in ('project_generated', 'project_code'):
+        return []
+    return [member for member in entry.get('members', []) if member in ids]
+
+
+def validate_source_resolution(sources, failures):
+    ids = {r['source_id'] for r in sources}
+    data = load_source_resolution()
+    aliases = data.get('source_ids', {})
+    if not isinstance(aliases, dict) or not aliases:
+        failures.append({'check': 'source_resolution_missing'})
+        return 0
+    allowed_kinds = {'derived_table_umbrella', 'format_converted_member', 'project_generated', 'project_code'}
+    for alias, entry in aliases.items():
+        if not isinstance(entry, dict) or entry.get('kind') not in allowed_kinds:
+            failures.append({'check': 'source_resolution_kind', 'alias': alias})
+            continue
+        members = entry.get('members')
+        if not isinstance(members, list) or not all(isinstance(m, str) and m for m in members) or len(members) != len(set(members)):
+            failures.append({'check': 'source_resolution_members_schema', 'alias': alias})
+            continue
+        if entry['kind'] in ('project_generated', 'project_code') and members:
+            failures.append({'check': 'source_resolution_project_has_members', 'alias': alias})
+        if entry['kind'] not in ('project_generated', 'project_code') and not members:
+            failures.append({'check': 'source_resolution_empty_members', 'alias': alias})
+        for member in members:
+            if member not in ids:
+                failures.append({'check': 'source_resolution_unknown_member', 'alias': alias, 'member': member})
+    return len(aliases)
 
 
 def allowed_source_status(row):
@@ -354,6 +382,7 @@ def check_metadata(online_urls, failures, summary):
 
     _, policy = read_csv_rel('metadata/release_policy.csv')
     policy_summary = validate_policy_rows(policy, sources, failures)
+    summary['source_resolution_aliases'] = validate_source_resolution(sources, failures)
     summary.update({'sources': len(sources), 'tables': len(tables), 'coverage_rows': len(coverage),
                     'edges': len(edges), 'metadata_total_rows': total, **policy_summary})
     return sources, tables, coverage, edges, policy
