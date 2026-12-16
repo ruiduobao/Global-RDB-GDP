@@ -1,0 +1,20 @@
+{
+  "schema": "ten-round-issue-register-v1",
+  "updated_after_round": 6,
+  "baseline_commit": "15a2d554750af966cc9f6c536b000005b97cd644",
+  "issues": [
+    {"id": "QA-01", "severity": "high", "state": "repaired_in_candidate", "round_opened": 1, "round_fixed": 4, "summary": "PURR fixed boundary same-year bps alias overlaps: 51 rows quarantined in v2 candidate; original released attachment unchanged until future release", "residual": "integrate v2 candidate into any future release with explicit disclosure"},
+    {"id": "QA-02", "severity": "medium", "state": "mapping_proposed_not_rebuilt", "round_opened": 1, "round_fixed": null, "summary": "4,510 blank entity_key rows in frozen v2; remediation map created for OBS:BES/working XKX/new pseudo-entities/EU27 aggregate exclusion", "residual": "versioned integration rebuild"},
+    {"id": "QA-03", "severity": "low", "state": "fixed_internal_output", "round_opened": 1, "round_fixed": 4, "summary": "A05 P3 n_pairs_extended corrected to blank; P1/P2 unchanged"},
+    {"id": "C01", "severity": "medium", "state": "documented", "round_opened": 1, "round_fixed": 1, "summary": "UN:835/836 are level -1 component scopes only; denominator retained with explanation"},
+    {"id": "C04", "severity": "medium", "state": "documented", "round_opened": 1, "round_fixed": 1, "summary": "subnational coverage pyramid clarified: 76/7/2 strict entities; broad regional flag not strict GDP"},
+    {"id": "F01", "severity": "low", "state": "fixed", "round_opened": 1, "round_fixed": 1, "summary": "downloads.md updated from planned release wording to published v0.1.0"},
+    {"id": "F03", "severity": "low", "state": "open", "round_opened": 1, "round_fixed": null, "summary": "seven umbrella/derived rights source IDs missing registry rows; additive schema-compatible remedy proposed", "target_round": 7},
+    {"id": "F04", "severity": "low", "state": "open", "round_opened": 1, "round_fixed": null, "summary": "GSM workbook hold note inconsistent with its omission from package", "target_round": 7},
+    {"id": "F06", "severity": "low", "state": "documented_frozen_unchanged", "round_opened": 1, "round_fixed": 1, "summary": "Kosovo blank official iso3 vs working XKX explained; frozen values not altered"},
+    {"id": "F07", "severity": "low", "state": "open", "round_opened": 1, "round_fixed": null, "summary": "DOSE ERA5 year wording: Zenodo descriptor 1953-2019 vs actual CSV 1953-2020; metadata wording to disambiguate", "target_round": 7},
+    {"id": "QA-S01", "severity": "info", "state": "candidate_collected", "round_opened": 1, "round_fixed": 3, "summary": "US BEA CAGDP1 official batch parsed: 158,184 rows, 51 level-1 and 3,127 level-2 geos, 2001-2025, current and chained-2017 USD; separate candidate, not strict merged"},
+    {"id": "QA-S02", "severity": "info", "state": "candidate_collected", "round_opened": 1, "round_fixed": 3, "summary": "Kenya KNBS GCP via HDX parsed: 47 counties, 282 total rows and 1,692 activity rows; GCP not GDP"},
+    {"id": "QA-S03", "severity": "medium", "state": "candidate_collected_restricted", "round_opened": 1, "round_fixed": 2, "summary": "2 non-strict official 2025 national estimates (CUW/NCL) plus 17 fiscal-year auxiliary rows collected internal-only; strict coverage unchanged"}
+  ]
+}
