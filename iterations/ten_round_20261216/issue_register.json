@@ -1,6 +1,6 @@
 {
   "schema": "ten-round-issue-register-v1",
-  "updated_after_round": 8,
+  "updated_after_round": 9,
   "baseline_commit": "15a2d554750af966cc9f6c536b000005b97cd644",
   "issues": [
     {
@@ -115,5 +115,6 @@
       "round_fixed": 2,
       "summary": "2 non-strict official 2025 national estimates (CUW/NCL) plus 17 fiscal-year auxiliary rows collected internal-only; strict coverage unchanged"
     }
-  ]
+  ],
+  "round09_verified": true
 }
