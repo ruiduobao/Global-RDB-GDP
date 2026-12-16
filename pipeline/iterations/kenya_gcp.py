@@ -19,6 +19,8 @@ from pathlib import Path
 import openpyxl
 import pandas as pd
 
+MAX_ROUNDING_RESIDUAL_KSH_MILLION = 3.0
+
 TOTAL_COLS = [
     "source", "entity_key", "geo_id", "geo_name", "iso3", "level", "parent_id",
     "year", "sector", "measure", "price", "unit", "value", "status",
@@ -108,8 +110,8 @@ def parse_kenya_workbooks(current_total: Path, current_detail: Path, constant_de
             if not isinstance(total_val, (int, float)) or not all(isinstance(v, (int, float)) for v in parts):
                 raise ValueError(f"non-numeric activity value for county {code}")
             residual = float(total_val) - float(sum(parts))
-            if abs(residual) > 5:
-                raise ValueError(f"activity sum residual exceeds rounding tolerance for county {code}: {residual}")
+            if abs(residual) > MAX_ROUNDING_RESIDUAL_KSH_MILLION:
+                raise ValueError(f"activity sum residual exceeds {MAX_ROUNDING_RESIDUAL_KSH_MILLION} KSh million for county {code}: {residual}")
             residuals.append(abs(residual))
             if price == "constant_2017":
                 out.append({
@@ -149,6 +151,7 @@ def parse_kenya_workbooks(current_total: Path, current_detail: Path, constant_de
         "unit": "KSh million",
         "measure_note": MEASURE_NOTE,
         "component_sum_residual_max_abs_ksh_million": max(residuals),
+        "component_sum_residual_tolerance_ksh_million": MAX_ROUNDING_RESIDUAL_KSH_MILLION,
         "county_name_spelling_variants": name_variants,
         "county_id_note": "cross-table identity uses integer county code 1-47; canonical name uses Table 4; source spellings retained",
         "inputs": {p.name: sha256_file(p) for p in (current_total, current_detail, constant_detail)},

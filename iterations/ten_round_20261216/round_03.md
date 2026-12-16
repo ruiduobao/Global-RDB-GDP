@@ -1,6 +1,6 @@
 # Round 03 — subnational data collection: US BEA and Kenya KNBS
 
-Date: 2026-12-16. All outputs are new internal candidates under `94_extensions/13_iteration_collection/`; frozen v2 and `v0.1.0` are unchanged.
+Date: 2026-12-16. All outputs are new internal candidates in the separate internal iteration-collection extension; frozen v2 and `v0.1.0` are unchanged.
 
 ## Newly built candidates
 
@@ -9,7 +9,7 @@ Date: 2026-12-16. All outputs are new internal candidates under `94_extensions/1
 - Official batch ZIP `https://apps.bea.gov/regional/zip/CAGDP1.zip`, downloaded 2026-12-16; archived SHA-256 `d11d1d42…acbae9`; 2,000,541 bytes. BEA FAQ 147 states the data are in the public domain unless otherwise stated and a citation is appreciated.
 - Parsed `CAGDP1__ALL_AREAS_2001_2025.csv` inside the ZIP as data only (CP1252 text; ZIP member `(NA)` cells recorded as missing).
 - Candidate `bea_cagdp1_admin_gdp_total.parquet`: **158,184 rows**, **51 state/DC geographies (level 1)** and **3,127 county-equivalent GeoFIPS (level 2)**, years **2001–2025**, two price bases (current USD thousand; real chained 2017 USD thousand), both total GDP. `status=official_estimate`; 0 duplicate keys, 0 null values; 716 `(NA)` cells omitted; line 2 quantity index excluded because it is not an amount.
-- Raw CAGDP2 detailed-industry ZIP archived as reference only (SHA-256 `d7972231…`), not converted because detailed NAICS mapping and suppresssions need separate review.
+- Raw CAGDP2 detailed-industry ZIP archived as reference only (SHA-256 `d7972231…`), not converted because detailed NAICS mapping and suppressions need separate review.
 - Caveats recorded in metadata: Connecticut has 8 legacy counties through 2023 and 9 planning regions from 2024, so do not sum across boundary vintages; 3,127 source county codes are not the commonly cited 3,143 county total; no Puerto Rico.
 - Existing frozen v2 had 7 level-2 strict countries; this is a separate US candidate source to be evaluated in coverage delta, not merged automatically.
 

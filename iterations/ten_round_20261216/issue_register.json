@@ -1,6 +1,6 @@
 {
   "schema": "ten-round-issue-register-v1",
-  "updated_after_round": 7,
+  "updated_after_round": 8,
   "baseline_commit": "15a2d554750af966cc9f6c536b000005b97cd644",
   "issues": [
     {

@@ -17,7 +17,7 @@ Date: 2026-12-16.
 
 ## Checks
 
-`04_GDP面板/94_extensions/13_iteration_collection/national_gaps/` contains two candidate rows, 17 fiscal-year auxiliary rows, 258 unique gap dispositions (key `entity_key, year, level`); all candidate values are finite; all fiscal `calendar_year` cells are null; `strict_national_gap_coverage_change=0`. A follow-up rework corrected earlier overstatement that French Saint-Martin could fill multiple missing years: only a 2019 level exists, and 2019 is not a missing year.
+The internal extension national-gaps directory (outside this repository) contains two candidate rows, 17 fiscal-year auxiliary rows, 258 unique gap dispositions (key `entity_key, year, level`); all candidate values are finite; all fiscal `calendar_year` cells are null; `strict_national_gap_coverage_change=0`. A follow-up rework corrected earlier overstatement that French Saint-Martin could fill multiple missing years: only a 2019 level exists, and 2019 is not a missing year.
 
 ## Remaining limits
 

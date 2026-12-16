@@ -4,8 +4,8 @@ Date: 2026-12-16. Baseline commit: `15a2d554750af966cc9f6c536b000005b97cd644`; b
 
 ## Verified baseline
 
-- Frozen `formal_final_20261215_v2`: 16 clean tables, **9,480,203 rows**, 31 physical long-table parts, 223 baseline entities plus 24 observed/historical entities, 247 total gap entities.
-- Independent full recomputation from all 31 long parquet parts reproduced all `93_coverage` tables with zero differences (360 overview cells; 892 entity-level rows; 31,220 matrix cells).
+- Frozen `formal_final_20261215_v2`: 16 clean tables, **9,480,203 rows**, 31 physical long-table parts, 223 baseline entities plus 24 observed/historical entities (247 total catalog entities).
+- Independent full recomputation from all 31 long parquet parts reproduced all `93_coverage` tables with zero differences (45 overview rows × 8 indicators = 360 overview cells; 892 entity-level rows; 31,220 matrix cells).
 - Strict statistical national GDP (level 0, 1992–2025): **7,324 / 7,582 entity-years**, **220 baseline entities** with any year, **258 missing entity-years** over 37 entities. `UN:835` and `UN:836` account for 68 of the missing years and are level `-1` UNSD component scopes, not national totals; excluding these special scopes leaves 35 country/territory entities and 190 missing country-years.
 - Subnational strict coverage is sparse: level 1: **76 entities**, level 2: **7**, level 3: **2**. The broader "77 entities with some regional amount" flag includes one GVA-only entity and derived/sector-only support; it is not a strict subnational GDP count.
 - 64 source records, 78 upstream edges, 91 release-policy decisions (49 allow, 42 hold), 27 published attachments, 7 raw ZIP archives, 29 raw ZIP members. A fresh read of local files reproduced the counts and hashes of the verified `v0.1.0` release.
@@ -39,7 +39,7 @@ An initial report of corrupted DIVIPOLA attribution (`Estadística`/`Códigos`) 
 
 ## Reproducibility and independent checks
 
-- Round-01 working outputs: `04_GDP面板/98_iteration_rounds/round_01/` (large internal evidence; not all placed in Git).
+- Round-01 working outputs: the internal panel workspace (outside this repository; large evidence is not committed to Git).
 - Independent audits recomputed counts and hashes; audit tooling's own false positives were rejected with byte-level evidence.
 - Every reported round was run through first delivery and follow-up rework or a direct coordinator verification where the provider failed; scripts and intermediate JSON are retained in the internal workspace.
 - In this round, repository changes: corrected `docs/downloads.md`; clarified special entity codes, the UN accounting scopes, intentional blank identifiers and the subnational coverage pyramid in `docs/methods.md`; added the iteration register.

@@ -70,6 +70,7 @@ def test_purr_repair_quarantines_only_overlapping_ambiguous_rows():
 
 
 def _make_kenya_fixture(tmp_path):
+    tmp_path.mkdir(parents=True, exist_ok=True)
     # 47 synthetic counties so the parser's real cardinality checks can run data-free.
     wb = openpyxl.Workbook(); ws = wb.active
     ws.append(("GCP per County, Current Prices (2013-2017)",))
@@ -118,3 +119,58 @@ def test_kenya_parser_builds_total_and_18_activity_tables(tmp_path):
     assert meta["activity_count"] == 18
     assert meta["component_sum_residual_max_abs_ksh_million"] == 0
     assert any(v["county_code"] == 1 for v in meta["county_name_spelling_variants"])
+
+
+
+def test_bea_uses_source_unit_base_and_rejects_bad_units_and_duplicate_members(tmp_path):
+    header = "GeoFIPS,GeoName,Region,TableName,LineCode,IndustryClassification,Description,Unit,2022".split(",")
+    def write_zip(members):
+        z = tmp_path / "CAGDP1.zip"
+        with zipfile.ZipFile(z, "w") as zf:
+            for name, rows in members:
+                text = io.StringIO(); w = csv.writer(text)
+                if rows:
+                    w.writerow(header); w.writerows(rows)
+                zf.writestr(name, text.getvalue().encode("cp1252"))
+        return z
+    rows = [["01000", "Alabama", "5", "CAGDP1", "1", "...", "Real GDP", "Thousands of chained 2022 dollars", "10"]]
+    df, _ = bea_county.parse_cagdp1_zip(write_zip([("CAGDP1__ALL_AREAS_2022_2022.csv", rows)]))
+    assert df.price.tolist() == ["chained_2022"] and df.unit.tolist() == ["USD_thousand_chained_2022"]
+    bad = [["01000", "Alabama", "5", "CAGDP1", "1", "...", "Real GDP", "Quantity index", "10"]]
+    import pytest
+    with pytest.raises(ValueError, match="unexpected real-GDP unit"):
+        bea_county.parse_cagdp1_zip(write_zip([("CAGDP1__ALL_AREAS_2022_2022.csv", bad)]))
+    with pytest.raises(ValueError, match="exactly one ALL_AREAS"):
+        bea_county.parse_cagdp1_zip(write_zip([("CAGDP1__ALL_AREAS_1.csv", rows), ("CAGDP1__ALL_AREAS_2.csv", rows)]))
+    weird = [["01000", "Alabama", "5", "CAGDP1", "3", "...", "Current-dollar GDP", "Thousands of dollars", "n/a"]]
+    with pytest.raises(ValueError, match="non-numeric"):
+        bea_county.parse_cagdp1_zip(write_zip([("CAGDP1__ALL_AREAS_2022_2022.csv", weird)]))
+
+
+def test_kenya_rejects_excess_residual_and_name_mismatch(tmp_path):
+    import pytest
+    p1, p2, p3 = _make_kenya_fixture(tmp_path)
+    wb = openpyxl.load_workbook(p2); ws = wb.active
+    # row 3 is county 1; raise its printed total by 4 over the component sum
+    ws.cell(3, 21).value = ws.cell(3, 21).value + 4
+    wb.save(p2)
+    with pytest.raises(ValueError, match="exceeds 3.0 KSh million"):
+        kenya_gcp.parse_kenya_workbooks(p1, p2, p3)
+    p1, p2, p3 = _make_kenya_fixture(tmp_path / "second")
+    wb = openpyxl.load_workbook(p2); ws = wb.active
+    ws.cell(3, 2).value = "Different County"
+    wb.save(p2)
+    with pytest.raises(ValueError, match="county name mismatch"):
+        kenya_gcp.parse_kenya_workbooks(p1, p2, p3)
+
+
+def test_purr_rejects_missing_columns_and_duplicate_geo_keys():
+    import pytest
+    with pytest.raises(ValueError, match="missing required columns"):
+        purr_repair.repair_purr_fixed(pd.DataFrame({"bps_code": ["x"], "geo_id": ["a"]}))
+    rows = [
+        {"bps_code": "X", "geo_id": "A", "year": 2000, "sector": "TOTAL", "price": "current", "unit": "u", "value": 1.0},
+        {"bps_code": "X", "geo_id": "A", "year": 2000, "sector": "TOTAL", "price": "current", "unit": "u", "value": 2.0},
+    ]
+    with pytest.raises(ValueError, match="duplicate geo_id detail key"):
+        purr_repair.repair_purr_fixed(pd.DataFrame(rows))

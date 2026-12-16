@@ -22,10 +22,6 @@ from typing import Iterable
 
 import pandas as pd
 
-LINE_MAP = {
-    "1": ("chained_2017", "USD_thousand_chained_2017", "Real GDP (chained 2017 US dollars)"),
-    "3": ("current", "USD_thousand_current", "Current-dollar GDP"),
-}
 BASE_COLS = [
     "source", "entity_key", "geo_id", "geo_name", "iso3", "level", "parent_id",
     "year", "sector", "measure", "price", "unit", "value", "status",
@@ -47,7 +43,7 @@ def _year_columns(header: Iterable[str]) -> list[str]:
     return ys
 
 
-def parse_cagdp1_zip(zip_path: Path) -> tuple[pd.DataFrame, dict]:
+def parse_cagdp1_zip(zip_path: Path, vintage: str | None = None, expected_states: int | None = None, expected_counties: int | None = None) -> tuple[pd.DataFrame, dict]:
     zip_path = Path(zip_path)
     with zipfile.ZipFile(zip_path) as zf:
         members = [n for n in zf.namelist() if "ALL_AREAS" in n and n.endswith(".csv")]
@@ -55,8 +51,12 @@ def parse_cagdp1_zip(zip_path: Path) -> tuple[pd.DataFrame, dict]:
             raise ValueError(f"expected exactly one ALL_AREAS CSV, got {members}")
         member = members[0]
         raw_bytes = zf.read(member)
-    rows = list(csv.DictReader(io.StringIO(raw_bytes.decode("cp1252"))))
-    rows = [x for x in rows if x.get("GeoFIPS") and x.get("LineCode")]
+    raw_text = raw_bytes.decode("cp1252")
+    reader = csv.DictReader(io.StringIO(raw_text))
+    header0 = reader.fieldnames or []
+    if "GeoFIPS" not in header0 or "LineCode" not in header0:
+        raise ValueError("missing required GeoFIPS/LineCode columns")
+    rows = [x for x in reader if x.get("GeoFIPS") and x.get("LineCode")]
     if not rows:
         raise ValueError("no CAGDP1 data rows")
     years = _year_columns(rows[0].keys())
@@ -66,8 +66,22 @@ def parse_cagdp1_zip(zip_path: Path) -> tuple[pd.DataFrame, dict]:
     state_codes: set[str] = set()
     for x in rows:
         line = x["LineCode"].strip()
-        if line not in LINE_MAP:
+        if line == "2":
             continue
+        unit_raw = " ".join(str(x.get("Unit", "")).split())
+        desc_raw = " ".join(str(x.get("Description", "")).split())
+        if line == "1":
+            m = re.search(r"chained\s+(\d{4})", unit_raw, re.I)
+            if not m or "dollars" not in unit_raw.lower() or "Real GDP" not in desc_raw:
+                raise ValueError(f"unexpected real-GDP unit/description: {unit_raw!r} / {desc_raw!r}")
+            base = m.group(1)
+            price, unit, origin = f"chained_{base}", f"USD_thousand_chained_{base}", f"Real GDP (chained {base} US dollars)"
+        elif line == "3":
+            if unit_raw.lower() != "thousands of dollars" or "Current-dollar GDP" not in desc_raw:
+                raise ValueError(f"unexpected current-GDP unit/description: {unit_raw!r} / {desc_raw!r}")
+            price, unit, origin = "current", "USD_thousand_current", "Current-dollar GDP"
+        else:
+            raise ValueError(f"unknown LineCode {line!r}")
         gid = x["GeoFIPS"].strip().strip('"')
         if len(gid) != 5 or gid == "00000":
             continue
@@ -79,7 +93,6 @@ def parse_cagdp1_zip(zip_path: Path) -> tuple[pd.DataFrame, dict]:
         else:
             level, parent = 2, "US_FIPS_" + gid[:2] + "000"
             county_codes.add(gid)
-        price, unit, origin = LINE_MAP[line]
         name = x.get("GeoName", "").strip()
         for year_s in years:
             raw = str(x.get(year_s, "")).strip()
@@ -88,8 +101,7 @@ def parse_cagdp1_zip(zip_path: Path) -> tuple[pd.DataFrame, dict]:
                     suppressed[raw] = suppressed.get(raw, 0) + 1
                 continue
             if not re.fullmatch(r"-?\d+(?:\.\d+)?", raw):
-                suppressed["other"] = suppressed.get("other", 0) + 1
-                continue
+                raise ValueError(f"unexpected non-numeric GDP cell: {raw!r}")
             note = ""
             if gid.startswith("09"):
                 if gid in {"09001", "09003", "09005", "09007", "09009", "09011", "09013", "09015"}:
@@ -103,7 +115,7 @@ def parse_cagdp1_zip(zip_path: Path) -> tuple[pd.DataFrame, dict]:
                 "price": price, "unit": unit, "value": float(raw), "status": "official_estimate",
                 "source_geo_id": gid, "value_origin": origin, "is_estimate": True,
                 "is_quantity_index": False, "source_table": "CAGDP1",
-                "source_vintage": "Last updated 2026-12-02; new 2025, revised 2013-2024",
+                "source_vintage": vintage or "BEA CAGDP1 vintage not supplied; verify official release notes for this ZIP SHA-256",
                 "source_file": member,
                 "license": "US public domain per BEA FAQ 147; cite Source: U.S. Bureau of Economic Analysis",
                 "redistribution": "public_domain_with_citation_requested",
@@ -112,6 +124,10 @@ def parse_cagdp1_zip(zip_path: Path) -> tuple[pd.DataFrame, dict]:
     df = pd.DataFrame(records, columns=BASE_COLS)
     if df.empty:
         raise ValueError("no rows retained")
+    if expected_states is not None and len(state_codes) != expected_states:
+        raise ValueError(f"expected {expected_states} state/DC entries, got {len(state_codes)}")
+    if expected_counties is not None and len(county_codes) != expected_counties:
+        raise ValueError(f"expected {expected_counties} county entries, got {len(county_codes)}")
     key = ["geo_id", "year", "price", "measure", "sector"]
     if df.duplicated(key).any():
         raise ValueError("duplicate output key")
@@ -131,11 +147,14 @@ def main(argv=None) -> int:
     p.add_argument("--zip", dest="zip_path", type=Path, required=True)
     p.add_argument("--out-dir", type=Path, required=True)
     p.add_argument("--expected-sha256")
+    p.add_argument("--vintage")
+    p.add_argument("--expected-states", type=int)
+    p.add_argument("--expected-counties", type=int)
     a = p.parse_args(argv)
     if a.expected_sha256:
         if sha256_file(a.zip_path) != a.expected_sha256:
             raise SystemExit("input SHA-256 mismatch")
-    df, meta = parse_cagdp1_zip(a.zip_path)
+    df, meta = parse_cagdp1_zip(a.zip_path, vintage=a.vintage, expected_states=a.expected_states, expected_counties=a.expected_counties)
     a.out_dir.mkdir(parents=True, exist_ok=True)
     df.to_parquet(a.out_dir / "bea_cagdp1_admin_gdp_total.parquet", index=False, compression="zstd")
     df.to_csv(a.out_dir / "bea_cagdp1_admin_gdp_total.csv", index=False)

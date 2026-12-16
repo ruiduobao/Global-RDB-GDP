@@ -4,7 +4,7 @@ Date: 2026-12-16.
 
 ## Collected candidate package
 
-`04_GDP面板/94_extensions/13_iteration_collection/` is now registered as a separate internal extension with its own `README.md` and `collection_manifest.json` (24 files, 115,175,987 bytes; SHA-256 per file for data/metadata/documentation files):
+The new iteration-collection extension (internal panel workspace, outside this repository) is now registered with its own `README.md` and `collection_manifest.json` (29 data/metadata/raw files indexed with SHA-256; the manifest file itself is the 30th file):
 
 | Candidate | Rows | Coverage | Rights/status |
 |---|---:|---|---|
@@ -13,11 +13,11 @@ Date: 2026-12-16.
 | Indonesia PURR fixed-boundary repair | 23,691 retained + 51 quarantined | fixed-boundary 361 geo_ids/351 bps codes; same-year alias conflicts removed | internal corrected v2; frozen original/release unchanged |
 | National gap candidates | 2 estimates + 17 fiscal-year rows + 258 gap dispositions | CUW 2025, NCL 2025 | internal only: licences not cleared / reproduction restricted |
 
-Additional manifest bundle includes `CAGDP2.zip` raw reference (detailed industry, not converted), `CAGDP1.zip`, three KNBS workbooks and PURR repair metadata. None are part of the frozen 16-table catalog, 90 release, `93_coverage` totals, or the existing `v0.1.0` attachment manifest.
+The extension also stores raw-source copies not included in the original 24-file candidate index: `CAGDP2.zip` (detailed industry reference, not converted), `CAGDP1.zip` and three KNBS XLSX workbooks; the updated manifest indexes these raw files separately from candidate outputs. None are part of the frozen 16-table catalog, 90 release, `93_coverage` totals, or the existing `v0.1.0` attachment manifest.
 
 ## Documentation and integration checks
 
-- `04_GDP面板/README.md` lists the new extension and its manifest.
+- The internal panel README lists the new extension and its manifest.
 - Internal extension registry refreshed to record the corrected A05 summary/script hashes; `extensions_registry.py --check` passes for the 12 original groups.
 - Repository `README.md` now links to `docs/iterations.md` (portable parsers and repair tool).
 - `metadata/source_id_resolution.json` created and `docs/field-dictionary.md` updated in Round 07.
