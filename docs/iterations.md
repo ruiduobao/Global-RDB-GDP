@@ -36,8 +36,8 @@ python -I -B -X utf8 pipeline/iterations/purr_repair.py \
 
 ## Tests
 
-`tests/iterations/test_iteration_parsers.py` builds synthetic ZIP/XLSX/DataFrames only: it checks leading-zero FIPS identifiers, state/county levels, parent derivation, `(NA)` handling, exclusion of quantity index and BEA aggregate regions, PURR quarantine behaviour, 18-label Kenya activity normalization and zero-duplicate keys. No network or source data is required.
+`tests/iterations/` builds synthetic ZIP/XLSX/DataFrames and reads only metadata for alias resolution: it checks leading-zero FIPS identifiers, state/county levels, parent derivation, `(NA)` handling, exclusion of quantity index and BEA aggregate regions, schema/unit/residual/duplicate negative cases, PURR quarantine behaviour, 18-label Kenya activity normalization, the 7 alias mappings and zero-duplicate keys. No network or source data is required.
 
-Data-free test command: `python -I -B -X utf8 -m pytest -p no:cacheprovider -q tests/iterations/test_iteration_parsers.py`.
+Data-free test command (all iteration tests): `python -I -B -X utf8 -m pytest -p no:cacheprovider -q tests/iterations`.
 
 The local verification compared these parsers against the actual Round-03 outputs: BEA 158,184 rows matched key-by-key; Kenya produced 282 total rows and 1,692 activity rows; PURR repair retained 23,691 rows and quarantined 51. Round-04 A05 summary correction and blank-entity mapping remain in the internal extension workspace and are recorded in `iterations/ten_round_20261216/round_04.md`.

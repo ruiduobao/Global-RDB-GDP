@@ -25,6 +25,8 @@ def repair_purr_fixed(candidate: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFra
     required = {"bps_code", "geo_id", "year", "sector", "price", "unit", "value"}
     if not required.issubset(candidate.columns):
         raise ValueError(f"missing required columns: {sorted(required - set(candidate.columns))}")
+    if candidate[list(required)].isna().any().any():
+        raise ValueError("missing required values in input candidate")
     if candidate.duplicated(["geo_id", "year", "sector", "price", "unit"]).any():
         raise ValueError("duplicate geo_id detail key in input candidate")
     conflict_mask = pd.Series(False, index=candidate.index)

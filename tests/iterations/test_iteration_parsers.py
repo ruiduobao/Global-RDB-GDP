@@ -91,7 +91,7 @@ def _make_kenya_fixture(tmp_path):
             vals[0] = tv
             name = f"County {i}"
             if fn == "constant_detail.xlsx" and i == 6:
-                name = "County 6"  # same after whitespace only; variant is tested via extra hyphen below
+                name = "County 6"
             ws.append([i, name] + vals + [sum(vals)])
         (tmp_path / fn).parent.mkdir(exist_ok=True)
         wb.save(tmp_path / fn)
@@ -173,4 +173,60 @@ def test_purr_rejects_missing_columns_and_duplicate_geo_keys():
         {"bps_code": "X", "geo_id": "A", "year": 2000, "sector": "TOTAL", "price": "current", "unit": "u", "value": 2.0},
     ]
     with pytest.raises(ValueError, match="duplicate geo_id detail key"):
+        purr_repair.repair_purr_fixed(pd.DataFrame(rows))
+
+
+def test_bea_schema_year_empty_count_duplicate_and_sha_rejections(tmp_path):
+    import pytest
+    def z(name, text):
+        p = tmp_path / name
+        with zipfile.ZipFile(p, "w") as zf:
+            zf.writestr("CAGDP1__ALL_AREAS_2022_2022.csv", text.encode("cp1252"))
+        return p
+    base = "GeoFIPS,GeoName,Region,TableName,LineCode,IndustryClassification,Description,Unit"
+    with pytest.raises(ValueError, match="missing required"):
+        bea_county.parse_cagdp1_zip(z("a.zip", "Foo,Bar\n1,2\n"))
+    with pytest.raises(ValueError, match="no four-digit year"):
+        bea_county.parse_cagdp1_zip(z("b.zip", base + '\n"01000",Alabama,5,CAGDP1,3,...,Current-dollar GDP,Thousands of dollars\n'))
+    with pytest.raises(ValueError, match="no CAGDP1 data rows"):
+        bea_county.parse_cagdp1_zip(z("c.zip", base + ",2022\n"))
+    goodrow = '"01000",Alabama,5,CAGDP1,3,...,Current-dollar GDP,Thousands of dollars,10\n'
+    good = z("d.zip", base + ",2022\n" + goodrow)
+    df, _ = bea_county.parse_cagdp1_zip(good)
+    with pytest.raises(ValueError, match="expected 99 state/DC"):
+        bea_county.parse_cagdp1_zip(good, expected_states=99)
+    with pytest.raises(ValueError, match="expected 99 county"):
+        bea_county.parse_cagdp1_zip(good, expected_counties=99)
+    with pytest.raises(ValueError, match="duplicate output key"):
+        bea_county.parse_cagdp1_zip(z("e.zip", base + ",2022\n" + goodrow + goodrow))
+    with pytest.raises(SystemExit, match="SHA-256 mismatch"):
+        bea_county.main(["--zip", str(good), "--out-dir", str(tmp_path / "out"), "--expected-sha256", "0" * 64])
+
+
+def test_kenya_rejects_nonnumeric_missing_count_and_duplicate_county(tmp_path):
+    import pytest
+    p1, p2, p3 = _make_kenya_fixture(tmp_path / "x")
+    wb = openpyxl.load_workbook(p2); ws = wb.active
+    ws.cell(3, 3).value = "bad"
+    wb.save(p2)
+    with pytest.raises(ValueError, match="non-numeric activity"):
+        kenya_gcp.parse_kenya_workbooks(p1, p2, p3)
+    p1, p2, p3 = _make_kenya_fixture(tmp_path / "y")
+    wb = openpyxl.load_workbook(p1); ws = wb.active
+    ws.delete_rows(5)
+    wb.save(p1)
+    with pytest.raises(ValueError, match="expected 47 counties"):
+        kenya_gcp.parse_kenya_workbooks(p1, p2, p3)
+    p1, p2, p3 = _make_kenya_fixture(tmp_path / "z")
+    wb = openpyxl.load_workbook(p2); ws = wb.active
+    ws.cell(4, 1).value = 1
+    wb.save(p2)
+    with pytest.raises(ValueError, match="duplicate county row"):
+        kenya_gcp.parse_kenya_workbooks(p1, p2, p3)
+
+
+def test_purr_rejects_nan_required_values():
+    import pytest
+    rows = [{"bps_code": "X", "geo_id": "A", "year": 2000, "sector": "TOTAL", "price": "current", "unit": "u", "value": float("nan")}]
+    with pytest.raises(ValueError, match="missing required values"):
         purr_repair.repair_purr_fixed(pd.DataFrame(rows))
