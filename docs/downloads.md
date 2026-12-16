@@ -34,7 +34,7 @@ python -I tools/download.py --repo ruiduobao/Global-RDB-GDP --tag v0.1.0 --outpu
 
 ## Additional materials
 
-These materials are listed in the local distribution manifest. The release tag remains a planned target; check the manifest and release availability before downloading.
+These materials are listed in the local distribution manifest. Release tag `v0.1.0` was published on the private repository on 2026-12-15 UTC; check the manifest and repository access before downloading.
 
 - `gsm_gdp_data_output.csv` is a format conversion of the complete `data_output` worksheet (86,650 data rows × 53 columns) from the GSM-GDP workbook to UTF-8 CSV. It excludes the workbook container, document properties and other sheets, including `variable_dictionary`. Preserve observed, predicted and filled labels and cite the dataset and conversion.
 - `raw_subset_adb_only.csv` is a 77-row selection retaining the original 15 columns, not a complete source file. `clean_subset_adb_only.csv` and `clean_subset_adb_only.parquet` contain the corresponding standardized records. The separate `raw_subset_index.csv` identifies source files and row positions for these 77 rows and contains no economic amounts. All 77 are estimates, including one provisional estimate; 28 other rows with third-party footnote concerns were excluded. Cite Asian Development Bank: Key Indicators Database Online (`https://kidb.adb.org`), accessed 2026-12-15; retain the acknowledgement requirement in any sublicence, the terms URL `https://kidb.adb.org/terms`, and do not imply endorsement or use the ADB logo without permission.

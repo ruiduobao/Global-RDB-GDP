@@ -1,0 +1,42 @@
+{
+  "round": 1,
+  "baseline_commit": "15a2d554750af966cc9f6c536b000005b97cd644",
+  "frozen_build": "formal_final_20261215_v2",
+  "assertions": {
+    "clean_tables": 16,
+    "rows": 9480203,
+    "baseline_entities": 223,
+    "national_strict_gdp_1992_2025_entity_years": 7324,
+    "national_strict_gdp_missing_1992_2025": 258,
+    "national_strict_entities": 220,
+    "subnational_strict_entities": {"1": 76, "2": 7, "3": 2},
+    "release_attachments": 27,
+    "release_raw_archives": 7,
+    "release_raw_members": 29,
+    "release_policy_allow_hold": [49, 42]
+  },
+  "issues": [
+    {"id": "QA-01", "severity": "high", "state": "open", "target_round": 4, "summary": "PURR fixed 2000 candidate has 4 bps_code groups overlapping by year: 51 rows, 11 district-years, 38 duplicate five-tuple rows. New corrected version needed."},
+    {"id": "QA-02", "severity": "medium", "state": "open", "target_round": 4, "summary": "Blank entity_key: 2,421 model/per-capita rows, 24 BES usable amount rows at level -1; add explicit mapping/coverage note without strict coverage inflation."},
+    {"id": "C01", "severity": "medium", "state": "documented", "target_round": 1, "summary": "UN:835/836 only level -1 UNSD scopes; not national totals."},
+    {"id": "C04", "severity": "medium", "state": "documented", "target_round": 1, "summary": "Regional amount flag is not strict subnational GDP count; report pyramid."},
+    {"id": "QA-03", "severity": "low", "state": "open", "target_round": 4, "summary": "A05 P3 n_pairs_extended inconsistent with extended detail table."},
+    {"id": "F01", "severity": "low", "state": "closed", "target_round": 1, "summary": "Stale planned-release wording corrected in docs/downloads.md."},
+    {"id": "F03", "severity": "low", "state": "open", "target_round": 7, "summary": "Seven umbrella/derived rights source_ids not in source registry; additive registry mapping proposed."},
+    {"id": "F04", "severity": "low", "state": "open", "target_round": 7, "summary": "GSM workbook hold note says filename in manifest though workbook excluded."},
+    {"id": "F06", "severity": "low", "state": "documented", "target_round": 1, "summary": "Kosovo blank official ISO code vs working XKX is deliberate; frozen tables not altered."},
+    {"id": "F02", "severity": "withdrawn", "state": "closed", "target_round": 1, "summary": "DIVIPOLA mojibake was a display artifact; raw bytes are correct UTF-8."
+    }
+  ],
+  "new_sources_screened": [
+    {"id": "US_BEA_CAGDP1", "status": "downloaded_and_verified_as_data", "county_geofips": 3130, "years": "2001-2025", "rows": 19487, "lines": ["real_chained_2017_thousand_usd", "quantity_index_2017_100", "current_thousand_usd"], "target_round": 3},
+    {"id": "KEN_KNBS_HDX", "status": "downloaded_and_verified_as_data", "counties": 47, "years": "2013-2017", "price_bases": ["current", "constant_2017"], "license": "cc-by", "target_round": 3},
+    {"id": "EUROSTAT_METRO", "status": "verified_metadata_sample", "geo_units": 319, "years": "GDP 2000-2022, GVA 1995-2022", "level_warning": "functional metroreg, not ADM1/2/3", "target_round": 3},
+    {"id": "JPN_CAO", "status": "sample_xlsx_verified", "units": "47 prefectures + 6 designated cities", "years": "FY2022 sample; portal FY2011-2023", "target_round": 3},
+    {"id": "THA_NESDC", "status": "one_province_sample_only; licence blocked", "target_round": 3}
+  ],
+  "national_gap_candidates": [
+    {"entity": "CUW", "year": 2025, "unit": "ANG_million_current", "status": "source_estimate", "note": "CBS Curaçao estimated figure; non-strict, redistribution needs review; exact value in internal restricted workspace only"},
+    {"entity": "NCL", "year": 2025, "unit": "XPF_billion_current", "status": "source_estimate", "note": "CEROM/ISEE estimé; non-strict, electronic reproduction restricted; exact value in internal restricted workspace only"}
+  ]
+}
