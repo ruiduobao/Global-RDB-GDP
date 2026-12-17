@@ -1,0 +1,73 @@
+section,metric,value,denominator,basis,note
+snapshot,release_id,Global_GDP_1992_2026_mainline_v1_20261217,,,Archived internal mainline snapshot dated 2026-12-17; counts are point-in-time and not a coverage promise
+snapshot,counts_recomputed_independently,yes,,,Every value below was re-counted from the archived snapshot data and matched the snapshot validation record
+snapshot,corrections_status,sealed_v1,,,Counts describe the sealed archived v1 snapshot only; unpacked corrections are not announced as published and a later precise corrected version would update this snapshot
+national,national_panel_rows,7805,223 entity keys x 35 years (1992-2026),Row count of the national corrected panel; distinct (entity_key year) pairs 7805 and duplicate keys 0,Key grid only; it is not a claim that all entity-years are available
+national,national_panel_columns,231,,Column count; 162 original columns preserved value-by-value plus 69 correction/flag columns,
+national,national_entities,223,,Distinct entity_key,193 UN member states 24 territories or dependencies 3 observer or non-member economies 2 statistical component scopes 1 territorial aggregate
+national,national_entities_un_member,193,of 223,Distinct entity_key with entity_class sovereign_un_member,Counted inside both the 221 grid and the 193 subset
+national,national_entities_territory_or_dependency,24,of 223,Distinct entity_key with entity_class territory_or_dependency,Counted inside the 221 grid and outside the 193 subset
+national,national_entities_observer_or_nonmember,3,of 223,Distinct entity_key with entity_class observer_or_nonmember_economy,PSE TWN and XKX; counted inside the 221 grid and outside the 193 subset
+national,national_entities_territorial_aggregate,1,of 223,Distinct entity_key with entity_class territorial_aggregate,CHI (Channel Islands); counted inside the 221 grid and outside the 193 subset
+national,national_entities_statistical_component,2,of 223,Distinct entity_key with entity_class statistical_component,UN:835 and UN:836; excluded from the 221 grid and from the 193 subset because they carry no national total amount
+national,grid_221_class_denominator,221,of 223,Sum of the four classes inside the 221 grid = 193 + 24 + 3 + 1,Class definitions and denominators are documented in docs/methods.md section Entity keys and coverage denominators
+national,national_rows_1992_2025,7582,223 x 34,Rows with year between 1992 and 2025 inclusive,
+national,national_rows_1992_2025_noncomponent,7514,221 x 34,Rows with year between 1992 and 2025 and in_221_noncomponent true,221 = 193 UN member states + 24 territories or dependencies + 3 observer or non-member economies + 1 territorial aggregate; the 2 excluded keys are UNSD component accounting scopes with no national total amount
+national,national_final_amount_any_currency_1992_2025,7346,of 7582,Rows 1992-2025 with gdp_final_value not null,Snapshot inclusion in some currency; 220 of 223 entities have at least one such year
+national,national_usd_field_nonnull_1992_2025,7345,of 7582,Rows 1992-2025 with gdp_final_value_usd not null,Sealed-v1 field-non-null statistic including derived values; not a count of native USD observations; differs from the any-currency count by 1 row
+national,national_amount_without_usd_1992_2025,1,of 7346,Rows 1992-2025 with gdp_final_value not null and gdp_final_value_usd null,One 2025 row holds only a source-currency external synthetic estimate; no amount is published here
+national,national_gdp_usable_usd_flag_1992_2025,7335,of 7582,Rows 1992-2025 with gdp_usable_usd true,USD-usable legacy flag; it must not be quoted as any-currency coverage and not as 7335/7514
+national,national_usd_corrected_flag_1992_2025,7345,of 7582,Rows 1992-2025 with gdp_usable_usd_corrected true,Matches the gdp_final_value_usd count
+national,national_usd_field_native_evidence_1992_2025,7333,of 7345,USD-field rows 1992-2025 with evidence level native_usd_final,
+national,national_usd_field_derived_candidates_1992_2025,10,of 7345,USD-field rows 1992-2025 with a v1 derived or proxy evidence label (neither native_usd_final nor pre-existing qualified),Derived candidates only; the v1 basis labels were not independently confirmed so no grouping of the 10 is asserted; excluded from default comparisons
+national,national_usd_field_preexisting_qualified_candidates_1992_2025,2,of 7345,USD-field rows 1992-2025 with pre-existing USD-qualified evidence,Qualified candidates rather than native USD observations
+national,national_usd_field_2025_derived_rows_pending_isolation,2,of 12,Derived or qualified 2025 rows whose currency basis or period still needs isolation per the USD audit,Do not include in default comparisons until isolated; no corrected values are published in this snapshot
+national,national_rows_1992_2025_un_members,6562,193 x 34,Rows 1992-2025 with in_193_un_member true,
+national,national_final_amount_any_currency_1992_2025_un_members,6544,of 6562,UN-member rows 1992-2025 with gdp_final_value not null,
+national,national_usd_field_nonnull_1992_2025_un_members,6543,of 6562,UN-member rows 1992-2025 with gdp_final_value_usd not null,Field-non-null statistic including derived values
+national,national_2025_usd_field_nonnull,208,of 223,Rows with year 2025 and gdp_final_value_usd not null,Field-non-null statistic including derived values; compared with 209 rows carrying a 2025 amount in some currency
+national,national_non_usd_final_amount_rows_1992_2025,13,of 7346,Rows 1992-2025 with gdp_final_value not null and gdp_final_currency not USD,All 13 fall in 2025; 16 rows across 1992-2026; source-currency amounts are never written into USD columns
+national,national_tier_strict_1992_2025,7326,of 7582,Rows 1992-2025 with gdp_final_tier strict,
+national,national_tier_estimate_1992_2025,16,of 7582,Rows 1992-2025 with gdp_final_tier estimate,
+national,national_tier_preliminary_1992_2025,4,of 7582,Rows 1992-2025 with gdp_final_tier preliminary,
+national,national_no_amount_1992_2025,236,of 7582,Rows 1992-2025 with gdp_final_value null,151 no usable amount 68 component not applicable 16 historical source scope 1 excluded non-calendar or fiscal-year estimate
+national,national_entities_with_amount_1992_2025,220,of 223,Distinct entity_key with at least one gdp_final_value not null in 1992-2025,
+national,national_2025_rows_with_amount,209,of 223,Rows with year 2025 and gdp_final_value not null,
+national,national_2025_finality_unstated,186,of 209,Rows with finality_unstated_flag true; all fall in 2025 and coincide with a source-switch break,National-panel v1 flag as recorded; observed but not verified final and not a sector gapfill status label
+national,national_2026_rows,223,of 223,Rows with year 2026,Forecast year; never mixed with observed annual GDP
+sector,sector_rows,7064,213 entities x 1992-2025,Row count of the sector actual table; distinct (entity_key year) pairs 7064 duplicate keys 0 and rows in 2026 = 0,Same-source current-price A/I/S triplets; not a set of confirmed finals
+sector,sector_base_rows,7049,of 7064,Rows whose source table is not the 2026-12-17 gapfill integration,7021 panel base plus 26 TWN 2000-2025 plus 2 OECD 2025
+sector,sector_new_rows,15,of 7064,Rows with a non-empty gapfill_source,8 entity-years for TWN 1992-1999 plus 7 entity-years in 2025
+sector,sector_new_rows_twn_1992_1999,8,of 15,Gapfill rows with entity_key TWN and year 1992-1999,
+sector,sector_new_rows_2025,7,of 15,Gapfill rows with year 2025,BLZ BMU COK PNG TJK TLS TTO
+sector,sector_groups_2025,168,of the 223-entity grid,Distinct entity_key with year 2025 in the sector table,161 pre-existing groups plus 7 newly added groups
+sector,sector_groups_2025_base,161,of 168,Distinct entity_key with year 2025 excluding the 7 newly added groups,
+sector,sector_2025_status_class,168,of 168,Rows with year 2025 grouped only by count and not by status bucket,Status described in general terms only: some entries are preliminary finality-unstated or subject to later revision; per-entity 2025 status-bucket counts are withdrawn because archived v1 labels need correction (COK 2025 carries no provisional stamp and the TLS final label refers to the expenditure-side revision of that release while the production-approach industry table final follows its own metadata)
+sector,sector_price_basis_distinct_values,1,of 7064,Distinct price_basis values,All rows are current prices; no constant-price rows are mixed in
+sector,sector_usd_normalization_available,7024,of 7064,Rows with usd_normalization_available true,The other 40 rows stay in source currency only = 26 base TWN 2000-2025 plus 8 newly added TWN 1992-1999 plus 6 newly added 2025 rows (BLZ BMU COK PNG TJK TTO; TLS is USD); no arbitrary FX conversion is applied
+sector,sector_share_rows,7064,of 7064,Row count of the recommended share table with duplicate keys 0,Denominator is same-source GDP for every row; share sums are not renormalised
+sector,gapfill_ledger_cells,45,of 45,Cells in the gapfill integration ledger,15 entity-years x 3 sectors
+sector,gapfill_ledger_entity_years,15,of 15,Distinct entity_key and year pairs in the gapfill integration ledger,
+sector,gapfill_ledger_period_type_calendar_year,45,of 45,Ledger cells with period_type calendar_year and date_precision annual,Re-read confirms the seven 2025 additions are complete calendar years in current prices with three mutually exclusive A/I/S categories (3 cells per entity-year)
+sector,sector_new_2025_calendar_year_current_price_rows,7,of 7,Newly added 2025 rows with price_basis current_prices and a complete A/I/S triplet,All three sector columns non-null for each of the 7 entity-years
+sector,sector_new_2025_sector_cells,21,of 21,Ledger cells for the seven newly added 2025 entity-years,Sectors are mutually exclusive: exactly one A one I and one S per entity-year
+china,china_national_rows,35,,Row count of the China national layer 1992-2026,
+china,china_province_rows,1054,,Row count of the China province layer,
+china,china_prefecture_rows,11594,,Row count of the China prefecture layer,
+china,china_county_full_rows,74160,,Row count of the full county layer,
+china,china_county_mainland_real_rows,73900,,Row count of the mainland real county layer,Excludes HMT aggregates and placeholders
+china,china_hmt_bridge_rows,105,,Row count of the HMT national bridge layer spanning 1992-2026,Hong Kong Macao and Taiwan are separate economies and are not added back into the mainland aggregate
+china,china_hmt_subnational_rows_1949_1999,2193,,Row count of the HMT subnational layer for 1949-1999,Distinct table from the 105-row bridge layer and from the 2000-2025 layer; the three values must not be swapped or summed
+china,china_hmt_subnational_rows_2000_2025,1118,,Row count of the HMT subnational layer for 2000-2025,Distinct table from the 105-row bridge layer and from the 1949-1999 layer
+china,china_admin_crosswalk_rows,3242,,Row count of the administrative code crosswalk,
+china,china_boundary_event_rows,37,,Row count of the boundary event register,Retained as comparability risk flags rather than smoothed away
+china,china_prefecture_2025_rows,342,of 342,Prefecture rows with year 2025,
+china,china_prefecture_2025_main_value_nonnull,0,of 342,Non-null count of the 2025 main nominal and constant-price prefecture columns,Main 2025 columns are empty by design
+china,china_prefecture_2025_modeled_nonnull,341,of 342,Non-null count of the separate 2025 modelled prefecture columns,Model values are stored in their own columns and are not observed values
+china,china_county_rows_1992_1999,8,of 73900,County rows with year between 1992 and 1999,No complete county panel before 2000
+china,china_county_rows_2000_2025,73892,of 73900,County rows with year between 2000 and 2025,
+china,china_county_2025_growth_extrapolated,2842,of 2842,County rows with year 2025 and status panel_2025_growth_extrapolated,Growth-rate extrapolation; not an observation
+subnational,subnational_duplicate_audit_rows,19,,Row count of the cross-source duplicate audit,Cross-source overlap audit only
+subnational,subnational_exact_duplicate_rows,14,of 19,Audit rows of type exact value duplicate from the same source,Spanish municipal records for 2023
+subnational,subnational_rounding_overlap_rows,5,of 19,Audit rows of type prior rounded overlap,Japanese municipal records for 2022
+subnational,subnational_curated_unique_records,19,of 19,Distinct records in the curated subnational layer,19 unique records are an overlap audit result and not national or global coverage
