@@ -8,7 +8,8 @@
 - **National panel is a key grid, not "everything available".** 7,805 rows = 223 entity keys × 35 years (1992–2026), one row per `entity_key`+`year`, no duplicate keys. **2026 is a forecast year**, not observed annual GDP.
 - **1992–2025 denominators.** 7,582 entity-year rows (223×34); the non-component grid is **7,514 = 221×34** (two UNSD component accounting scopes excluded). A final GDP amount in some currency is present on **7,346** rows; the **USD field `gdp_final_value_usd` is non-null on 7,345 rows (including derived values)** — the single difference is one 2025 row that carries only a source-currency amount. Composition of the 7,345: **7,333 on native-USD evidence, 10 derived candidates and 2 pre-existing USD-qualified candidates** (no further grouping of the 10 is asserted here: their v1 basis labels were not independently confirmed); a non-null USD field is therefore **not** a verified native USD observation and must not be read as one. The older `gdp_usable_usd` flag counts 7,335 for the same window and is a USD-usable flag — it must **not** be quoted as any-currency coverage. The 193-UN-member subset is 6,562 keys, with 6,544 any-currency rows and 6,543 non-null USD-field rows; 2025 has 209 rows with an amount and 208 with a non-null USD field.
 - **Sector panel: 7,064 rows = 7,049 base + 15 newly added entity-years** (8 for TWN 1992–1999, plus 7 entities in 2025: BLZ, BMU, COK, PNG, TJK, TLS, TTO). Every row is a same-source, current-price A/I/S triplet with its same-source GDP denominator; no 2026 rows. Independent re-read confirms the seven 2025 additions are **complete calendar years (annual precision), current prices, and three mutually exclusive A/I/S categories** — three ledger cells per entity-year, sectors {A, I, S}.
-- **2025 three-sector groups: 161 base + 7 new = 168**, out of the 223-entity grid — 2025 three-sector coverage is partial by construction. 2025 status is described only in general terms: **some entries are preliminary, finality-unstated or subject to later revision**; per-entity 2025 status-bucket counts are not published (labels recorded in the archived snapshot need correction).
+- **2025 three-sector groups: 161 base + 7 new = 168**, out of the **221-entity non-component grid** (53 of 221 keys missing in 2025) — 2025 three-sector coverage is partial by construction. 2025 status is described only in general terms: **some entries are preliminary, finality-unstated or subject to later revision**; per-entity 2025 status-bucket counts are not published (labels recorded in the archived snapshot need correction).
+- **Sealed-v1 sector gaps and evidence strength.** On the 221×34 = 7,514 non-component grid, the sealed-v1 sector table has 7,064 complete same-source current-price A/I/S keys, leaving **450** historical gap keys (including **53** in 2025). Of the 450, **54** have per-key/per-year original-table verification or a per-key exclusion basis, and **396** rest on group-level evidence only (no per-key or whole-year conclusion follows from that evidence). Within the original classification of 341 keys recorded as not yielding a same-definition value in the checked materials, **75** are not found as of the snapshot and **15** are pending check/update (**90** in total); the remaining keys' evidence likewise does not constitute per-key or per-year original-table verification. The "not found as of the snapshot" and "pending check/update" states describe the checking time point only; they do not establish that the data does not exist or will not be published later. These 450 gap keys and the **72** existing rows in `coverage_counts.csv` both correspond to the same sealed-v1 point-in-time snapshot.
 - **Subnational: 19 unique curated records are a cross-source overlap audit** (14 exact duplicates + 5 rounding overlaps), not national or global coverage.
 - **China RDB-GDP is a separate, tiered appendix**: national/province/prefecture/county layers are kept apart, 2025 prefecture model values are stored in their own columns (main columns empty), and official level and boundary-comparability risks are retained rather than smoothed away.
 - **Method.** USD-qualified or FX-derived USD values coexist with source-currency amounts (never overwritten into one column); recommended sector shares use **same-source GDP denominators**. Every USD count here is a **sealed-v1 field-non-null statistic**, not a native USD observation count; rows carrying a currency conversion or an unverified period (the USD audit flags two 2025 derived rows for isolation) are excluded from default comparisons, and unpacked corrections are not announced as published. Where a scenario or basis choice is explained it appears only in this method note: for any entity-year key the priority/published statistic governs and no specific adopted value is committed. Macro risks are stated at the level of statistical concepts only (vintage and revisions, price basis, finality status, source-switch breaks, boundary/statistical-geography changes); no individual pending values are published here.
@@ -22,7 +23,7 @@
 
 ## 2. 覆盖计数（聚合计数，无金额）
 
-核心计数见 [`coverage_counts.csv`](coverage_counts.csv)（英文列名，`basis` 列给出重算口径）。核心数字：
+表中的基线覆盖计数见 [`coverage_counts.csv`](coverage_counts.csv)（英文列名，`basis` 列给出重算口径）；封存 v1 三产缺口与证据强度见下文“封存 v1 三产缺口底表”。核心数字：
 
 ### National（国家/地区面板，corrected v2）
 
@@ -54,7 +55,7 @@
 | 行数 | **7,064**（90 列） | 213 实体，1992–2025，主键唯一，**无 2026 行** |
 | 构成 | 7,049 原有 + **15 新增** | 7,021 面板基底 + 26 TWN 2000–2025 + 2 OECD 2025；新增 = TWN 1992–1999（8 个实体年）+ 2025 年 7 个实体 |
 | 新增 2025 实体 | 7 | BLZ、BMU、COK、PNG、TJK、TLS、TTO |
-| 2025 年三产组 | **168 = 161 + 7** | 占 223 实体网格的一部分；2025 三产覆盖按构造即不完整 |
+| 2025 年三产组 | **168 = 161 + 7** | 占 **221 非分项网格**的 168/221（缺 **53**）；2025 三产覆盖按构造即不完整 |
 | 2025 状态 | **部分为初步、状态未声明或后续可修订** | 收录计数 168 不变；不再公布快照下单列的 2025 状态分桶计数（原 v1 标签已发现待订正，见下） |
 | 价格基准 | 全部 `current_prices`（1 个取值） | 不混入不变价 |
 | USD 标准化可用 | 7,024 / 7,064 | 其余 **40 行仅存源币 = 26 行基底 TWN（2000–2025）+ 8 行新增 TWN（1992–1999）+ 6 行新增 2025（BLZ/BMU/COK/PNG/TJK/TTO，TLS 为 USD）**，不做任意汇率换算 |
@@ -62,6 +63,13 @@
 | 新增证据台账 | 45 单元格 / 15 实体年 | 逐单元记录来源、状态、期间类型（均记为 calendar year）与证据校验结果 |
 
 2025 年新增的 **7 个实体年**经独立回读确认为**完整日历年（annual 精度）、现价、A/I/S 三类互斥**（每个实体年恰好 3 个台账单元，期间 `calendar_year`），2025 收录 **168 组计数不变**；另 8 个 TWN 1992–1999 新增行按各自历史台账与 G1a 校验叙述，不并入本次 7 份复核。状态只作定性表述：**部分为初步、状态未声明或后续可修订**。已发现快照 v1 的逐实体标签需要订正，故不再公布分状态桶计数，例如：**COK 2025 列没有 provisional 印戳**；**TLS 的 final 指该发布包的支出法修订版，生产法行业表的终值应据其本身元数据理解**。引用 2025 三产值时按"快照收录 + 上述定性状态"处理，不得据 v1 标签断定为已终核日历年值，也不得把估算值或财年口径当作日历年值。
+
+**封存 v1 三产缺口底表（仅聚合计数）**
+
+- **范围与口径**：在 1992–2025 非分项网格 **221 × 34 = 7,514** 个实体年键上，封存 v1 的同源现价三产表有 **7,064** 个完整 A/I/S 键，其余 **450** 个键为该底表的历史缺口（其中 **2025 年 53** 个；2025 已收录 168 组，占 221 非分项网格的 168/221）。缺口仅指封存 v1 底表的收录范围，不能据此推断该年无数据或以后不会发布。
+- **证据强度**：450 个缺口中，**54** 个有逐键或逐年原件核验，或有逐键排除依据；其余 **396** 个仅有组级证据（组级可行性/覆盖信息），不据此推定逐键或整年结论。
+- **原分类 341 的时点说明**：按原分类计为 341 个“已查资料中未取得同口径值”的键中，**75** 个属截至快照暂未找到、**15** 个属待查/待更新（合计 **90** 个）；其余键的现有证据同样不等于逐键或逐年原件已核验。“暂未找到/待查”只描述截至快照的检索时点，不能据此推断该数据不存在或以后不会发布。
+- **锚定封存 v1**：上述 450 键缺口计数与 [`coverage_counts.csv`](coverage_counts.csv) 中既有的 **72 行**公开覆盖计数均对应同一封存 v1 时点快照；既有 72 行保持其基线口径。
 
 ### China（中国 RDB-GDP，独立分层附录）
 
@@ -98,6 +106,6 @@
 
 ## 5. 复核方式
 
-`coverage_counts.csv` 每行给出 `value`、`denominator` 与 `basis`（重算所用的列与筛选条件）。复核方式：对同一份已归档快照数据，按 `basis` 重新计数并比对 `value`；结果与快照自带校验记录一致。本目录为静态文档快照，更新时应重新汇总计数、人工复核公开安全边界，不得用自动脚本覆盖仓库正式数据或发布清单。
+`coverage_counts.csv` 每行给出 `value`、`denominator` 与 `basis`（重算所用的列与筛选条件）。复核方式：对同一份已归档快照数据，按 `basis` 重新计数并比对 `value`；结果与快照自带校验记录一致。本节的缺口与证据强度计数均对应封存 v1 时点快照：450 = 221×34 − 7,064，2025 缺 53 = 221 − 168；`coverage_counts.csv` 既有 72 行沿用 v1 基线口径。本目录为静态文档快照，更新时应重新汇总计数、人工复核公开安全边界，不得用自动脚本覆盖仓库正式数据或发布清单。
 
 仓库自身的公开校验与复现入口（[`docs/verification.md`](../../docs/verification.md)、[`docs/reproduce.md`](../../docs/reproduce.md)、[`metadata/verify_sources.py`](../../metadata/verify_sources.py)、[`tools/download.py`](../../tools/download.py)）只覆盖本仓库公开产品，不覆盖、也不能重建本快照；本分支不新增代码。
