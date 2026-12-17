@@ -13,7 +13,7 @@
 - **Subnational: 19 unique curated records are a cross-source overlap audit** (14 exact duplicates + 5 rounding overlaps), not national or global coverage.
 - **China RDB-GDP is a separate, tiered appendix**: national/province/prefecture/county layers are kept apart, 2025 prefecture model values are stored in their own columns (main columns empty), and official level and boundary-comparability risks are retained rather than smoothed away.
 - **Method.** USD-qualified or FX-derived USD values coexist with source-currency amounts (never overwritten into one column); recommended sector shares use **same-source GDP denominators**. Every USD count here is a **sealed-v1 field-non-null statistic**, not a native USD observation count; rows carrying a currency conversion or an unverified period (the USD audit flags two 2025 derived rows for isolation) are excluded from default comparisons, and unpacked corrections are not announced as published. Where a scenario or basis choice is explained it appears only in this method note: for any entity-year key the priority/published statistic governs and no specific adopted value is committed. Macro risks are stated at the level of statistical concepts only (vintage and revisions, price basis, finality status, source-switch breaks, boundary/statistical-geography changes); no individual pending values are published here.
-- **Share re-computation and legacy diagnostics.** Independent re-computation of the sealed-v1 same-source GDP shares passed for all 7,064 unique entity-year groups, and every share remains recomputable from its same-source denominator. The legacy cross-source reference diagnostics contain 38 entity-years that directly subtract amounts denominated in different currencies, and the corresponding difference and relative-difference values are excluded from comparison. The counts 40, 37 and 3 all take the missing USD denominator field as their basis: 40 rows have a blank USD denominator, 37 of them fall inside those 38 entity-years, and the remaining 3 have a local currency matching the national GDP reference, so they are interpreted in local currency only after scope checks. Same-currency arithmetic still requires checking the price period, valuation, statistical period, source and release status.
+- **Sector shares and cross-source comparisons.** All 7,064 sets of sector shares in the 2026-12-17 snapshot were verified against their same-source GDP denominators. The legacy diagnostics subtract amounts in different currencies for 38 entity-years. Exclude those differences and relative differences from comparisons. The USD denominator field is blank for 40 rows, including 37 of the 38 affected entity-years. The other three differences use values in the same currency. Interpret them in that currency after checking the price period, valuation, statistical period, source and release status.
 
 ## 1. 这是什么、不是什么
 
@@ -95,7 +95,7 @@
 
 - **币种与折算**：USD 合格值（USD-qualified）与经证据 FX 派生的 USD 值并列存放在独立列，源币原值始终保留；不把本币金额写入 USD 列，不做任意汇率换算，不跨币种直接排序或加总。本文所有 USD 计数（7,345 / 7,333 / 10 / 2 等）只应读作**已封存 v1 的字段非空统计**，不是原生美元观测数；美元审计另发现 **2 条 2025 派生值的币制或期间仍需隔离**，因此**凡带币制转换或期间未核的行，应排除在默认比较之外**。情景或口径选择只在本方法节说明：**同一实体年键以优先发布统计为准，不承诺具体采用数**。未打包的修正不预报为已发布，后续出现精确更正版时再更新本快照。
 - **份额分母**：推荐三产份额一律使用**同源 GDP 分母**；份额之和可以不等于 1（残差含产品税净额与统计差异），保留原值并加标志，不静默归一化或缩放。
-- **份额复算与遗留诊断** 封存 v1 的 7,064 个唯一实体年组份额均可按同源 GDP 分母复算，复算通过。遗留跨源参考诊断中的 38 个实体年把不同币种金额直接相减，比较时应排除相应的差值与相对差值。40、37、3 的统计口径均为缺失 USD 分母字段，40 行缺该字段，其中 37 行落在上述 38 个实体年内，其余 3 行的本币与国家参考同币，需核口径后按本币解释。同币算术仍需核对价格时期、估值、统计期、来源与发布状态。
+- **份额复算与跨源比较** 封存 v1 的 7,064 组产业份额均已按同源 GDP 分母复算。旧诊断对 38 个实体年直接相减不同币种的金额。比较时应排除这 38 个键的差值与相对差值。40 行的美元分母为空，其中 37 行属于上述 38 个键。其余 3 行的分母和国家 GDP 参考值采用同一币种，可在核对价格时期、估值层次、统计期间、来源与发布状态后按本币解释。
 - **状态分层**：reported / compiled / estimate / preliminary / provisional / tentative / forecast / modeled 互不等价；零值不等于缺失；财年或非日历口径不得当作日历年。
 - **宏观风险（仅到统计概念层面）**：跨源口径与 vintage 差异、修订与换源断点、价格基准（现价/不变价、基本价/市场价格）差异、终值状态未声明、行政边界与统计地理变更导致的跨年可比性问题。个别实体年的待核数值不在本文档公布。
 - **官方来源**：请引用原始数据提供者与其实际使用版本；各来源的官方主页与引用格式集中见 [`docs/sources.md`](../../docs/sources.md)（例如 UNSD、World Bank、IMF、OECD、Eurostat 及各国统计机构的公开主页）。链接可访问不等于授权证据。
@@ -114,8 +114,8 @@
 
 ## 6. 2026-12-18 内部只读视图聚合数
 
-本节记录内部只读视图，已通过验收。该视图与 2026-12-17 封存快照不同。视图含一项状态明确为初步的年度新增。2026 年不纳入统计范围。1992–2025 年有 7,065 个唯一实体年键。2025 年实体为 169/221，其中联合国会员国子集 164/193。1992–2025 年缺口为 449/7,514。2025 年缺口为 52/221。另有 33 项只读校验通过。
+2026 年 12 月 18 日的内部只读视图通过了全部 33 项校验。视图覆盖 1992–2025 年，纳入一组明确标为初步的年度三产数据后，共有 7,065 个唯一实体年。2025 年收录 221 个实体中的 169 个，其中联合国会员国收录 193 个中的 164 个。全时段缺口为 7,514 个实体年中的 449 个，2025 年缺口为 221 个实体中的 52 个。
 
 ### 2026-12-18 internal read-only view
 
-This section records an internal read-only view that has passed acceptance. The view differs from the 2026-12-17 sealed snapshot. It contains one annual addition with an explicit preliminary status. 2026 stays outside the statistical scope. There are 7,065 unique entity-year keys for 1992–2025. 2025 entities are 169/221, with 164/193 in the UN-member subset. 1992–2025 gaps are 449/7,514. 2025 gaps are 52/221. 33 read-only checks passed.
+The 2026-12-18 internal read-only view passed all 33 checks and covers 1992–2025. It incorporates one additional set of annual sector values published as preliminary, bringing coverage to 7,065 unique entity-years. In 2025 the view covers 169 of 221 entities, including 164 of 193 UN member states. There are 449 missing keys out of 7,514 across 1992–2025 and 52 out of 221 in 2025.
