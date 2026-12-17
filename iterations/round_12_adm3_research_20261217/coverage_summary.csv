@@ -1,0 +1,11 @@
+final_status_code,status_label_zh,n_total,n_un_members,n_observers,n_territories,n_project,share_of_250_pct,evidence_grade_A,evidence_grade_B,evidence_grade_C,evidence_grade_D
+verified_adm3_sample,已核验ADM3局部样本（GDP/GVA；非全国连续面板）,3,3,0,0,0,1.2,3,0,0,0
+verified_adm3_benchmark_only,已核验ADM3普查基准（非GDP、非年度）,1,0,0,1,0,0.4,1,0,0,0
+candidate_mapping_pending,已核验亚国家序列但严格ADM3映射待核,3,3,0,0,0,1.2,3,0,0,0
+adm2_only,仅ADM2官方序列,12,12,0,0,0,4.8,0,12,0,0
+nuts3_only,仅NUTS3统计区域序列,29,28,0,0,1,11.6,0,29,0,0
+model_only,仅模型/非官方估计,4,4,0,0,0,1.6,0,0,4,0
+checked_no_publication,已查未发现ADM3 GDP/GVA发布,106,92,1,13,0,42.4,0,92,14,0
+unverified,已查但未确认（证据不足/线索待核）,40,29,0,11,0,16.0,0,0,40,0
+blocked,访问受阻/原件未取得,15,12,0,3,0,6.0,0,0,15,0
+not_checked,未查（无目标ADM3核查结论）,37,10,1,26,0,14.8,0,0,0,37

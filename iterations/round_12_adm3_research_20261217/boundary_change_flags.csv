@@ -1,0 +1,41 @@
+entity_key,iso3,level,geo_name,geo_code,change_year,change_type,comparability_risk_flag,confidence,source_institution,source_url
+CZE,CZE,0,Czechia,203,1993,state_dissolution_successor_state,high,high,United Nations,https://www.un.org/sites/un2.un.org/files/member_states.pdf
+ERI,ERI,0,Eritrea,232,1993,state_secession_new_state,high,high,United Nations (UNOVER),https://peacekeeping.un.org/en/united-nations-observer-mission-to-verify-the-referendum-in-eritrea-unover-1992-1993
+ETH,ETH,0,Ethiopia,231,1993,state_secession_remainder_state,high,high,United Nations (UNOVER),https://peacekeeping.un.org/en/united-nations-observer-mission-to-verify-the-referendum-in-eritrea-unover-1992-1993
+SVK,SVK,0,Slovakia,703,1993,state_dissolution_successor_state,high,high,United Nations,https://www.un.org/sites/un2.un.org/files/member_states.pdf
+PLW,PLW,0,Palau,585,1994,trust_territory_independence,high,high,United Nations Security Council,https://digitallibrary.un.org/record/163867/files/S_RES_956(1994)-EN.pdf
+CHN,CHN,1,Chongqing Municipality,50,1997,province_upgrade_split,high,high,National People's Congress of China (text via Hengqin government portal),https://www.hengqin.gov.cn/lab/flfg/fl/content/post_3523308.html
+CAN,CAN,1,Nunavut,CA-NU,1999,territory_creation,high,high,Statistics Canada,https://www.statcan.gc.ca/en/subjects/standard/sgc/2001/2001-intro
+EU27,,-1,EU27 NUTS regions (NUTS 2 / NUTS 3),NUTS2;NUTS3,2003,nuts_version_change,medium,high,Eurostat,https://ec.europa.eu/eurostat/web/nuts/history/
+MNE,MNE,0,Montenegro,499,2006,state_union_dissolution_new_state,high,high,United Nations,https://www.un.org/sites/un2.un.org/files/member_states.pdf
+SRB,SRB,0,Serbia,688,2006,state_union_dissolution_remainder_state,high,high,United Nations,https://www.un.org/sites/un2.un.org/files/member_states.pdf
+XKX,,0,Kosovo,412,2008,contested_statehood_declaration_new_entity,high,high,United Nations,https://digitallibrary.un.org/record/623659/files/S_2008_211-EN.pdf
+ANT,ANT,0,Netherlands Antilles,530,2010,dependent_territory_dissolution_predecessor,high,high,Statistics Netherlands (CBS),https://www.cbs.nl/en-gb/longread/diversen/2025/the-dutch-caribbean-15-years-after-the-dissolution-of-the-netherlands-antilles/1-introduction
+BES,BES,0,"Bonaire, Sint Eustatius and Saba",535,2010,new_special_municipality,high,high,Statistics Netherlands (CBS),https://www.cbs.nl/en-gb/longread/diversen/2025/the-dutch-caribbean-15-years-after-the-dissolution-of-the-netherlands-antilles/1-introduction
+CUW,CUW,0,Curaçao,531,2010,new_constituent_country,high,high,Statistics Netherlands (CBS),https://www.cbs.nl/en-gb/longread/diversen/2025/the-dutch-caribbean-15-years-after-the-dissolution-of-the-netherlands-antilles/1-introduction
+SXM,SXM,0,Sint Maarten,534,2010,new_constituent_country,high,high,Statistics Netherlands (CBS),https://www.cbs.nl/en-gb/longread/diversen/2025/the-dutch-caribbean-15-years-after-the-dissolution-of-the-netherlands-antilles/1-introduction
+SDN,SDN,0,Sudan,729,2011,state_secession_remainder_state,high,high,United Nations,https://www.un.org/sites/un2.un.org/files/member_states.pdf
+SSD,SSD,0,South Sudan,728,2011,state_secession_new_state,high,high,United Nations,https://www.un.org/sites/un2.un.org/files/member_states.pdf
+IDN,IDN,1,North Kalimantan Province (Kalimantan Utara),ID-KU,2012,province_creation,medium,high,Republic of Indonesia (BPK JDIH),https://peraturan.bpk.go.id/Details/39108/uu-no-20-tahun-2012
+BRA,BRA,2,"5 new municipalities (Mojuí dos Campos, Pescaria Brava, Balneário Rincão, Pinto Bandeira, Paraíso das Águas)",BR-MUN-2013,2013,municipality_creation,medium,high,Instituto Brasileiro de Geografia e Estatística (IBGE),https://www.ibge.gov.br/geociencias/organizacao-do-territorio/estrutura-territorial/15761-areas-dos-municipios.html?edicao=36514&t=acesso-ao-produto
+IDN,IDN,2,East Kolaka Regency (Kolaka Timur),ID-KAB-KOLTIM,2013,regency_creation,medium,high,Republic of Indonesia (BPK JDIH),https://peraturan.bpk.go.id/Details/38839/uu-no-8-tahun-2013
+IDN,IDN,2,Mahakam Ulu Regency,ID-KAB-MAHULU,2013,regency_creation,medium,high,Republic of Indonesia (BPK JDIH),https://peraturan.bpk.go.id/Details/38821/uu-no-2-tahun-2013.html
+IND,IND,1,Telangana,IN-TG,2014,state_creation,medium,high,"Press Information Bureau, Government of India",https://www.pib.gov.in/newsite/PrintRelease.aspx?lang=2&reg=48&relid=105328
+PAN,PAN,1,Panamá Oeste Province,PA-10,2014,province_creation,medium,high,"Instituto Nacional de Estadística y Censo (INEC), Panama",https://www.inec.gob.pa/archivos/P6991aPC_2010-14-algunas%20caract.pdf
+EU27,,-1,EU27 NUTS regions (NUTS 2 / NUTS 3),NUTS2;NUTS3,2015,nuts_version_change,medium,high,Eurostat,https://ec.europa.eu/eurostat/web/nuts/history/
+EU27,,-1,EU27 NUTS regions (NUTS 2 / NUTS 3),NUTS2;NUTS3,2018,nuts_version_change,medium,high,Eurostat,https://ec.europa.eu/eurostat/web/nuts/history/
+EU27,,-1,EU27 NUTS regions (NUTS 2 / NUTS 3),NUTS2;NUTS3,2019,observed_nuts_geocode_set_change_not_official_version,medium,low,Eurostat dataset; observed through local boundary audit,https://ec.europa.eu/eurostat/databrowser/product/view/nama_10r_3gdp
+IND,IND,1,Jammu and Kashmir; Ladakh,IN-JK;IN-LA,2019,state_reorganisation_into_union_territories,high,high,"Press Information Bureau, Government of India",https://www.pib.gov.in/PressReleasePage.aspx?PRID=1589733&lang=2&reg=48
+ETH,ETH,1,Sidama Regional State,ET-SI,2020,region_creation,medium,high,Federal Democratic Republic of Ethiopia / African Commission on Human and Peoples' Rights (ACHPR),https://achpr.au.int/sites/default/files/files/2024-02/ethiopia-7th-10th-periodic-reports-2015-2023charter-maputoeng.pdf
+NOR,NOR,1,Viken; Vestfold og Telemark; Troms og Finnmark; Innlandet; Agder; Vestland,NO-30;NO-38;NO-54;NO-34;NO-42;NO-46,2020,county_merger,high,high,Statistics Norway (SSB),https://www.ssb.no/metadata/alle-endringer-i-de-regionale-inndelingene
+PAN,PAN,1,Naso Tjër Di Comarca,PA-NT,2020,comarca_creation,medium,medium,"Instituto Nacional de Estadística y Censo (INEC), Panama",https://www.inec.gob.pa/archivos/P0705547520231124105042Algunas%20caracter%C3%ADsticas%20de%20la%20divisi%C3%B3n%20pol%C3%ADtica%20administrativa%202017-21%20C.pdf
+ETH,ETH,1,South West Ethiopia Peoples' Region,ET-SW,2021,region_creation,medium,medium,Ethiopian News Agency (ENA),https://www.ena.et/web/eng/w/en_30764
+EU27,,-1,EU27 NUTS regions (NUTS 2 / NUTS 3),NUTS2;NUTS3,2021,nuts_version_change,medium,high,Eurostat,https://ec.europa.eu/eurostat/web/nuts/history/
+IDN,IDN,1,Southwest Papua (Papua Barat Daya),ID-PD,2022,province_creation,medium,high,Republic of Indonesia (BPK JDIH),https://peraturan.bpk.go.id/Details/232726/uu-no-29-tahun-2022
+IDN,IDN,1,South Papua; Central Papua; Highlands Papua,ID-PS;ID-PT;ID-PE,2022,province_creation_group,medium,high,Cabinet Secretariat of the Republic of Indonesia (Setkab),https://setkab.go.id/pembentukan-tiga-provinsi-baru-di-papua/
+KAZ,KAZ,1,Abai; Zhetisu; Ulytau,KAZ-ABAI;KAZ-JETISU;KAZ-ULYTAU,2022,region_creation,medium,high,Government of Kazakhstan (gov.kz),https://www.gov.kz/org/kostanai-usunkol-audany-akimat/press/news/details/385486?lang=en
+EU27,,-1,EU27 NUTS regions (NUTS 2 / NUTS 3),NUTS2;NUTS3,2024,nuts_version_change,medium,high,Eurostat,https://ec.europa.eu/eurostat/web/nuts/history/
+NOR,NOR,1,Østfold; Akershus; Buskerud; Vestfold; Telemark; Troms; Finnmark,NO-31;NO-32;NO-33;NO-39;NO-40;NO-55;NO-56,2024,county_split_reversal,high,high,Statistics Norway (SSB),https://www.ssb.no/metadata/alle-endringer-i-de-regionale-inndelingene
+USA,USA,2,Connecticut counties / planning regions,US-CT,2024,county_to_planning_region_switch,high,high,U.S. Bureau of Economic Analysis (BEA); U.S. Census Bureau,https://bea.gov/news/2026/gross-domestic-product-county-and-personal-income-county-2024
+CHI,,0,Channel Islands,CHI,NA,cross_jurisdiction_aggregate_caveat,medium,high,UK Government (GOV.UK); World Bank,https://www.gov.uk/government/publications/crown-dependencies-jersey-guernsey-and-the-isle-of-man
+NZL,NZL,1,Manawatū-Whanganui Region,NZL_70,NA,name_alias_normalization_not_boundary_change,low,medium,Stats NZ; local reconciliation input,https://www.stats.govt.nz/infographics/detailed-regional-infographics-from-2023-census/our-region-manawatu-whanganui/

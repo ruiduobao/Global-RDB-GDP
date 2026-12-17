@@ -21,6 +21,10 @@ Global-RDB-GDP 是有来源记录的国家及次国家 GDP 与增加值（GVA）
 - [下载与校验](docs/downloads.md)、[独立元数据/数据/发布复测](docs/verification.md)和[维护说明](docs/maintenance.md)。
 - [复现说明](docs/reproduce.md)（部分覆盖：六张清洗主表）、[从原始档案重建四张分发表](docs/from-archives.md)、[国家年度宽表](docs/country-tables.md)、[覆盖标志导出](docs/coverage-export.md)、[ADB-only KIDB 子集校验](docs/adb-subset.md)、[印尼 PURR 转换工具](docs/indonesia.md)、[印尼 PURR/BPS 引用](docs/indonesia-sources.md)、[整合流水线](docs/integration.md)、[补充来源清洗模块](docs/additional-sources.md)、[迭代采集解析器](docs/iterations.md)和[维护工具](docs/maintenance-tools.md)。这些组件不能合并理解为完整的一键重建。
 
+## ADM3 可得性说明（2026-12-17）
+
+[纯文档研究快照](iterations/round_12_adm3_research_20261217/README.md) 记录第三级行政区（ADM3）GDP/GVA 的公开安全可得性结论：全球不存在官方 ADM3 面板，已核验的严格 ADM3（或等效）数值仅限局部样本（中国县域、菲律宾 Pateros 与西班牙部分市镇样本）；并区分 ADM2 序列、统计区域（NUTS3/TL3）与行政 ADM3，附聚合计数和行政区划变更风险提示表（不含数值、几何或原始下载）。另见[范围说明](iterations/round_12_adm3_research_20261217/SCOPE.md)。
+
 ## 重要使用限制
 
 覆盖审计使用 223 个基础统计实体，包含地区、属地等经济体，不是 223 个主权国家。审计窗口为 1992–2026 年，但每张表的实际年份不同。`level=-1` 表示未确证层级或统计/特殊地理单元，不应当作行政层级。GDP、GVA、人均和每就业者指标含义不同；目录中的 2026 年记录是预测，不是统计实绩。同一实体年可能同时有多个来源和多种价格口径：**严禁跨来源、跨价格、跨单位、跨层级或跨行业直接加总或平均**。正式 QA 标记 36,839 条零值复核行（GDP 479 条，GVA 36,360 条）；零值不等于缺失，也不自动等于可用的报告金额。
