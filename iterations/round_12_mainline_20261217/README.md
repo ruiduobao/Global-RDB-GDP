@@ -132,8 +132,8 @@ The 2026-12-18 internal read-only view passed all 33 checks and covers 1992–20
 
 **Comparability markers**: the Barcelona comparison covers this single municipality only and is not extrapolated; Hanau has been a kreisfreie Stadt (district-free city) by law since 2026-01-01, and cross-year comparison follows the statistical territory of each release.
 
-### 最新只读聚合 / Latest read-only aggregate
+### 1992–2025 同源现价三产覆盖聚合 / Same-source current-price three-sector coverage, 1992–2025
 
-**最新只读聚合**：非分项网格 7,067 / 7,514；2025 年 171 / 221（其中联合国会员国 166 / 193）；全时段缺口 447 / 7,514，2025 年缺口 50 / 221。上述较上一版的新增含财政年度/发布方源年度口径；strict 日历年覆盖不因此改变。
+**1992–2025 同源现价三产覆盖**：221 个实体（不含统计分项）在 1992–2025 的 7,514 个实体年中，覆盖 7,067 个；2025 年覆盖 171 个实体，其中联合国会员国 193 个中覆盖 166 个；1992–2025 缺口 447 个，2025 年缺口 50 个。新增值按来源标注的统计年度计入（含财政年度或发布方源年度）；严格日历年口径的覆盖数未因此增加。
 
-**Latest read-only aggregate**: 7,067 / 7,514 on the non-component grid; 171 / 221 in 2025 (including 166 / 193 UN member states); gaps 447 / 7,514 overall and 50 / 221 in 2025. The additions relative to the previous version include fiscal-year / publisher-source-year bases; strict calendar-year coverage is unchanged by them.
+**Same-source current-price three-sector coverage, 1992–2025**: of the 7,514 entity-years for 221 entities (excluding statistical components) across 1992–2025, 7,067 are covered by national same-source current-price three-sector values; 171 of 221 entities are covered in 2025, including 166 of 193 UN member states; 447 gaps across 1992–2025 and 50 in 2025. New values are counted by the statistical year labeled by the source (including fiscal-year or publisher-source-year bases); the strict calendar-year coverage count did not increase because of this.
