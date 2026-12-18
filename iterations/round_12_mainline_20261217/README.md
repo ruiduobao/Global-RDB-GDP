@@ -137,3 +137,9 @@ The 2026-12-18 internal read-only view passed all 33 checks and covers 1992–20
 1992–2025 年间，221 个实体（不含统计分项）共 7,514 个实体年，其中 7,072 个已有同源现价三产覆盖。2025 年覆盖 176 个实体，其中联合国会员国覆盖 171 个（分母 193 个）。1992–2025 年缺口 442 个，2025 年缺口 45 个。这 4 条记录按来源标注的统计年度计入，包含财政年度和截至 3 月的年度。本轮严格自然年覆盖新增 0 条。
 
 For 1992–2025, 221 entities (excluding statistical components) give 7,514 entity-years, of which 7,072 have same-source current-price three-sector coverage. In 2025, 176 of 221 entities are covered, including 171 of 193 UN member states. There are 442 gaps across 1992–2025 and 45 in 2025. These 4 records are counted by the statistical year labeled by the source, including fiscal years and the year ending in March. This round adds 0 to strict calendar-year coverage.
+
+### 次国家分区层聚合 / Subnational regional-layer aggregate
+
+10 个默认区域分区含 365,885 条指标记录，其中 265,564 条有值，涉及西班牙、日本、菲律宾和德国。印尼分区含 4,134 条指标记录，须显式选用。上一版所含的阿斯图里亚斯原表现已接入同一查询入口。各来源的年份、指标和价格基准各有覆盖范围。
+
+The 10 default regional partitions contain 365,885 indicator records for Spain, Japan, the Philippines, and Germany. Of these, 265,564 have values. The Indonesia partition adds 4,134 records when explicitly selected. The Asturias table from the previous version is available through the same query interface. Coverage by year, indicator, and price basis varies by source.
