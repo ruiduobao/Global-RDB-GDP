@@ -131,3 +131,9 @@ The 2026-12-18 internal read-only view passed all 33 checks and covers 1992–20
 **Later verification**: the 33 checks in the preceding section remain the earlier view's original check sentence, and the sealed `coverage_counts.csv` is kept under its original basis; a later read-only review passed 35/35 checks, with aggregate counts of 7,065 / 7,514 on the non-component grid, 169 / 221 in 2025 (including 164 / 193 UN member states) and gaps 449 / 52.
 
 **Comparability markers**: the Barcelona comparison covers this single municipality only and is not extrapolated; Hanau has been a kreisfreie Stadt (district-free city) by law since 2026-01-01, and cross-year comparison follows the statistical territory of each release.
+
+### 最新只读聚合 / Latest read-only aggregate
+
+**最新只读聚合**：非分项网格 7,067 / 7,514；2025 年 171 / 221（其中联合国会员国 166 / 193）；全时段缺口 447 / 7,514，2025 年缺口 50 / 221。上述较上一版的新增含财政年度/发布方源年度口径；strict 日历年覆盖不因此改变。
+
+**Latest read-only aggregate**: 7,067 / 7,514 on the non-component grid; 171 / 221 in 2025 (including 166 / 193 UN member states); gaps 447 / 7,514 overall and 50 / 221 in 2025. The additions relative to the previous version include fiscal-year / publisher-source-year bases; strict calendar-year coverage is unchanged by them.
