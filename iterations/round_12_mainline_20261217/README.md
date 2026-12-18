@@ -134,6 +134,6 @@ The 2026-12-18 internal read-only view passed all 33 checks and covers 1992–20
 
 ### 1992–2025 同源现价三产覆盖聚合 / Same-source current-price three-sector coverage, 1992–2025
 
-1992–2025 年间，221 个实体（不含统计分项）共 7,514 个实体年，其中 7,067 个已有同源现价三产覆盖。2025 年覆盖 171 个实体，其中联合国会员国覆盖 166 个（分母 193 个）。1992–2025 年缺口 447 个，2025 年缺口 50 个。新增记录按来源标注的统计年度计入，含财政年度或发布方源年度。此次严格日历年新增为 0。
+1992–2025 年间，221 个实体（不含统计分项）共 7,514 个实体年，其中 7,068 个已有同源现价三产覆盖。2025 年覆盖 172 个实体，其中联合国会员国覆盖 167 个（分母 193 个）。1992–2025 年缺口 446 个，2025 年缺口 49 个。新增记录按来源标注的统计年度计入，含财政年度或发布方源年度。此次严格日历年新增为 0。
 
-For 1992–2025, 221 entities (excluding statistical components) give 7,514 entity-years, of which 7,067 have same-source current-price three-sector coverage. In 2025, 171 of 221 entities are covered, including 166 of 193 UN member states. There are 447 gaps across 1992–2025 and 50 in 2025. New records are counted by the statistical year labeled by the source, including fiscal-year or publisher-source-year bases. No strict calendar-year additions were made this time.
+For 1992–2025, 221 entities (excluding statistical components) give 7,514 entity-years, of which 7,068 have same-source current-price three-sector coverage. In 2025, 172 of 221 entities are covered, including 167 of 193 UN member states. There are 446 gaps across 1992–2025 and 49 in 2025. New records are counted by the statistical year labeled by the source, including fiscal-year or publisher-source-year bases. No strict calendar-year additions were made this time.
